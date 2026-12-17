@@ -300,5 +300,31 @@
     "Farchievements.Settings.lastSortType": {
         "Text": "Último orden",
         "Hint": "Guarda el orden seleccionado."
-    }
+    },
+    "Farchievements.Macros.award": "Dar logro",
+    "Farchievements.Macros.revoke": "Quitar logro",
+    "Farchievements.Macros.progress": "Sumar progreso",
+    "Farchievements.Macros.viewPlayer": "Ver logros de un jugador",
+    "Farchievements.Macros.scoreboard": "Publicar marcador",
+    "Farchievements.Macros.sync": "Sincronizar logros",
+    "Farchievements.Macros.open": "Abrir logros",
+    "Farchievements.Macros.Players": "Jugadores",
+    "Farchievements.Macros.Player": "Jugador",
+    "Farchievements.Macros.Accept": "Aceptar",
+    "Farchievements.Macros.Cancel": "Cancelar",
+    "Farchievements.Macros.AllRepetitions": "Quitar todas las repeticiones",
+    "Farchievements.Macros.Amount": "Cantidad (negativa para restar)",
+    "Farchievements.Macros.NoAchievements": "Todavía no hay logros.",
+    "Farchievements.Macros.NoCounters": "No hay logros de tipo contador.",
+    "Farchievements.Macros.NoPlayers": "No hay jugadores en este mundo.",
+    "Farchievements.Macros.ChoosePlayer": "Elige al menos un jugador.",
+    "Farchievements.Macros.Unchanged": "No ha cambiado nada.",
+    "Farchievements.Macros.Done": "«{achievement}» actualizado para: {players}",
+    "Farchievements.Macros.ScoreLine": "{points} puntos · logros: {total}",
+    "Farchievements.Macros.GMOnly": "Solo el DJ puede usar esta macro.",
+    "Farchievements.Macros.RestoreName": "Macros del DJ",
+    "Farchievements.Macros.RestoreLabel": "Restaurar macros",
+    "Farchievements.Macros.RestoreHint": "Vuelve a crear las macros de Farchievements que se hayan borrado.",
+    "Farchievements.Macros.Restored": "Macros creadas: {count}.",
+    "Farchievements.Macros.NothingToRestore": "Ya existen todas las macros."
 }

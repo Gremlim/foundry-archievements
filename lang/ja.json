@@ -300,5 +300,31 @@
     "Farchievements.Settings.lastSortType": {
         "Text": "直近の並び順",
         "Hint": "選択した並び順を保持します。"
-    }
+    },
+    "Farchievements.Macros.award": "実績を付与",
+    "Farchievements.Macros.revoke": "実績を取り消す",
+    "Farchievements.Macros.progress": "進行度を追加",
+    "Farchievements.Macros.viewPlayer": "プレイヤーの実績を見る",
+    "Farchievements.Macros.scoreboard": "スコアボードを投稿",
+    "Farchievements.Macros.sync": "実績を同期",
+    "Farchievements.Macros.open": "実績を開く",
+    "Farchievements.Macros.Players": "プレイヤー",
+    "Farchievements.Macros.Player": "プレイヤー",
+    "Farchievements.Macros.Accept": "決定",
+    "Farchievements.Macros.Cancel": "キャンセル",
+    "Farchievements.Macros.AllRepetitions": "すべての回数を削除",
+    "Farchievements.Macros.Amount": "数値（減らす場合はマイナス）",
+    "Farchievements.Macros.NoAchievements": "実績がまだありません。",
+    "Farchievements.Macros.NoCounters": "カウンター型の実績がありません。",
+    "Farchievements.Macros.NoPlayers": "このワールドにはプレイヤーがいません。",
+    "Farchievements.Macros.ChoosePlayer": "プレイヤーを1人以上選んでください。",
+    "Farchievements.Macros.Unchanged": "変更はありませんでした。",
+    "Farchievements.Macros.Done": "「{achievement}」を更新しました：{players}",
+    "Farchievements.Macros.ScoreLine": "{points}ポイント（実績{total}件）",
+    "Farchievements.Macros.GMOnly": "このマクロはGMのみ使用できます。",
+    "Farchievements.Macros.RestoreName": "GMマクロ",
+    "Farchievements.Macros.RestoreLabel": "マクロを復元",
+    "Farchievements.Macros.RestoreHint": "削除したFarchievementsのマクロを再作成します。",
+    "Farchievements.Macros.Restored": "{count}個のマクロを作成しました。",
+    "Farchievements.Macros.NothingToRestore": "すべてのマクロが存在しています。"
 }

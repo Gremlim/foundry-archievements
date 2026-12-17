@@ -8,6 +8,71 @@ globalThis.farchievementsSettingText = function (key) {
 	const [original, i18nKey] = defaults[key] ?? [];
 	return value === original ? game.i18n.localize(i18nKey) : value;
 };
+// Images and sounds used to sit in the module's root folder; paths saved in a world still point there.
+const FARCHIEVEMENTS_MOVED_ASSETS = {
+	'achievementbanner.jpg': 'banners',
+	'farchievementsbanner2.png': 'banners',
+	'farchievementsbannerGalaxy.png': 'banners',
+	'farchievementsbannerGold.png': 'banners',
+	'farchievementsbannerWooden.png': 'banners',
+	'farchievementslogo.png': 'backgrounds',
+	'mixkit-tile-game-reveal-960.mp3': 'sounds',
+	'mystery.jpg': 'icons',
+	'standardIcon.PNG': 'icons',
+	'standardIcon_bronze.webp': 'icons',
+	'standardIcon_glowing_gold.webp': 'icons',
+	'standardIcon_glowing_purple.webp': 'icons',
+	'standardIcon_gold.webp': 'icons',
+	'standardIcon_iron.webp': 'icons',
+	'standardIcon_silver.webp': 'icons',
+	'standardStinger_by_JFarenheit.mp3': 'sounds'
+};
+globalThis.farchievementsAssetPath = function (path) {
+	return String(path ?? '').replace(/^(\/?modules\/farchievements\/)([^/?#]+)/, (match, root, file) =>
+		Object.hasOwn(FARCHIEVEMENTS_MOVED_ASSETS, file) ? `${root}assets/${FARCHIEVEMENTS_MOVED_ASSETS[file]}/${file}` : match);
+};
+
+// Point the settings and achievements saved in this world at the new folders.
+async function farchievementsUpdateAssetPaths() {
+	for (const key of ['standarticon', 'standardBackground', 'bannerBackground', 'achievementStinger', 'achievementSound', 'mystery']) {
+		const value = game.settings.get('farchievements', key);
+		const moved = farchievementsAssetPath(value);
+		if (value && moved !== value) await game.settings.set('farchievements', key, moved);
+	}
+	const stored = JSON.parse(game.settings.get('farchievements', 'achievementdataNEW') || '[]');
+	const outdated = stored.some(entry => entry.image && farchievementsAssetPath(entry.image) !== entry.image);
+	// Saving also numbers achievements from versions without ids.
+	if (outdated || stored.some(entry => !Number.isInteger(entry.id))) await farchievementsSave(stored);
+}
+
+// Every save goes through here: each achievement gets a number that the module assigns
+// and never hands out twice. Imported ids are only kept if they belong to the same achievement.
+globalThis.farchievementsSave = async function (data, { imported = false } = {}) {
+	const list = typeof data === 'string' ? JSON.parse(data) : data;
+	let stored = [];
+	try { stored = JSON.parse(game.settings.get('farchievements', 'achievementdataNEW') || '[]'); } catch (error) {}
+	const known = new Map(stored.filter(entry => Number.isInteger(entry.id)).map(entry => [entry.id, entry]));
+	const previous = Number(game.settings.get('farchievements', 'lastAchievementId')) || 0;
+	let last = Math.max(previous, ...known.keys());
+
+	// Also covers imports made from earlier versions.
+	for (const entry of list) if (entry.image) entry.image = farchievementsAssetPath(entry.image);
+
+	if (imported) for (const entry of list) {
+		const namesake = stored.find(old => old.name === entry.name && Number.isInteger(old.id));
+		const old = known.get(entry.id);
+		if (namesake) entry.id = namesake.id;
+		else if (!old || old.image !== entry.image || old.description !== entry.description) delete entry.id;
+	}
+
+	const used = new Set();
+	for (const entry of list) {
+		if (!known.has(entry.id) || used.has(entry.id)) entry.id = ++last;
+		used.add(entry.id);
+	}
+	if (last !== previous) await game.settings.set('farchievements', 'lastAchievementId', last);
+	return game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(list));
+};
 Hooks.once('init', function() {
 	const debounceFn = globalThis.debounce ?? foundry?.utils?.debounce ?? ((fn) => fn);
 	const debouncedReload = debounceFn(() => window.location.reload(), 100);
@@ -225,7 +290,7 @@ Hooks.once('init', function() {
         hint: 'Farchievements.Settings.standarticon.Hint',
         scope: 'world',
         config: true,
-        default: "modules/farchievements/standardIcon.PNG",
+        default: "modules/farchievements/assets/icons/standardIcon.PNG",
 		type: String,
 		filePicker: 'image',
     });	
@@ -234,7 +299,7 @@ Hooks.once('init', function() {
         hint: 'Farchievements.Settings.standardBackground.Hint',
         scope: 'world',
         config: true,
-        default: "modules/farchievements/farchievementslogo.png",
+        default: "modules/farchievements/assets/backgrounds/farchievementslogo.png",
 		type: String,
 		filePicker: 'image',
     });
@@ -243,7 +308,7 @@ Hooks.once('init', function() {
         hint: 'Farchievements.Settings.bannerBackground.Hint',
         scope: 'world',
         config: true,
-        default: "modules/farchievements/achievementbanner.jpg",
+        default: "modules/farchievements/assets/banners/achievementbanner.jpg",
 		type: String,
 		filePicker: 'image',
     });
@@ -269,7 +334,7 @@ Hooks.once('init', function() {
 		hint: 'Farchievements.Settings.achievementStinger.Hint',
         scope: 'world',
         config: true,
-        default: "modules/farchievements/standardStinger_by_JFarenheit.mp3",
+        default: "modules/farchievements/assets/sounds/standardStinger_by_JFarenheit.mp3",
 		type: String,
 		filePicker: 'audio',
 	});
@@ -278,7 +343,7 @@ Hooks.once('init', function() {
 		hint: 'Farchievements.Settings.achievementSound.Hint',
         scope: 'world',
         config: true,
-        default: "modules/farchievements/mixkit-tile-game-reveal-960.mp3",
+        default: "modules/farchievements/assets/sounds/mixkit-tile-game-reveal-960.mp3",
 		type: String,
 		filePicker: 'audio',
 	});
@@ -329,7 +394,7 @@ Hooks.once('init', function() {
         hint: 'Farchievements.Settings.mystery.Hint',
         scope: 'world',
         config: true,
-        default: "modules/farchievements/mystery.jpg",
+        default: "modules/farchievements/assets/icons/mystery.jpg",
 		type: String,
 		filePicker: 'image',
     });
@@ -357,6 +422,21 @@ Hooks.once('init', function() {
         default: "",
         type: String,
     });
+	// Highest achievement id handed out in this world; ids are never reused.
+	game.settings.register('farchievements', 'lastAchievementId', {
+        scope: 'world',
+        config: false,
+        default: 0,
+        type: Number,
+    });
+	// What this player has already been shown: {"world.user": {achievementId: times}}.
+	game.settings.register('farchievements', 'seenById', {
+        scope: 'client',
+        config: false,
+        default: "{}",
+        type: String,
+    });
+	// Replaced by seenById; kept to carry over what players had already seen.
 	game.settings.register('farchievements', 'seenCounts', {
         scope: 'client',
         config: false,
@@ -807,29 +887,64 @@ class AchievementSync{
 		bar.id = "Achievementbar";
 		bar.className = "Achievementbar";
 		bar.style.display = "none";
-		bar.innerHTML = `<div id="FoundryAchievements" class="FoundryAchievementsBanner" style="${bannerStyle}"><img id="AchievementIMG" class="AchievementIMG" src="modules/farchievements/standardIcon.PNG"></img><p class="AchievementText"><label class="AchievementTextLabel">${game.i18n.localize('Farchievements.NewAchievement')}</label> (${game.i18n.localize('Farchievements.Achievement')}) </p><i class="Shiny"></i></div>`;
+		bar.innerHTML = `<div id="FoundryAchievements" class="FoundryAchievementsBanner" style="${bannerStyle}"><img id="AchievementIMG" class="AchievementIMG" src="modules/farchievements/assets/icons/standardIcon.PNG"></img><p class="AchievementText"><label class="AchievementTextLabel">${game.i18n.localize('Farchievements.NewAchievement')}</label> (${game.i18n.localize('Farchievements.Achievement')}) </p><i class="Shiny"></i></div>`;
 		document.body.appendChild(bar);
 		return { bar, banner: document.getElementById("FoundryAchievements") };
 	}
 
-	static async PlayAnimation(achievementsGainedList) {
+	static seenKey() {
+		return `${game.world.id}.${game.userId}`;
+	}
+
+	static readAllSeen() {
+		try { return JSON.parse(game.settings.get('farchievements', 'seenById')) || {}; } catch (error) { return {}; }
+	}
+
+	static writeSeen(seen) {
+		const all = AchievementSync.readAllSeen();
+		all[AchievementSync.seenKey()] = seen;
+		return game.settings.set('farchievements', 'seenById', JSON.stringify(all));
+	}
+
+	// First run after the change to ids: translate what had been remembered by name.
+	static seenFromNames(achievements) {
+		const names = new Set((game.settings.get('farchievements', 'clientdata') || "").split("||||%%%||||"));
+		let counts = {};
+		try { counts = JSON.parse(game.settings.get('farchievements', 'seenCounts'))?.[AchievementSync.seenKey()] ?? {}; } catch (error) {}
+		const seen = {};
+		for (const achievement of achievements) {
+			if (names.has(achievement.name) && Achievement.countFor(achievement, game.userId)) seen[achievement.id] = counts[achievement.name] ?? 1;
+		}
+		return seen;
+	}
+
+	static markSeen(ids) {
+		const achievements = JSON.parse(game.settings.get('farchievements', 'achievementdataNEW'));
+		const seen = AchievementSync.readAllSeen()[AchievementSync.seenKey()] ?? {};
+		for (const id of ids) {
+			const achievement = achievements.find(entry => entry.id === id);
+			if (achievement) seen[id] = Achievement.countFor(achievement, game.userId);
+		}
+		return AchievementSync.writeSeen(seen);
+	}
+
+	static async PlayAnimation(achievementIds) {
 		const runId = ++AchievementSync.animationRunId;
 		AchievementSync.stopActiveBanner();
 
-		await game.settings.set('farchievements', 'clientdata', game.settings.get('farchievements', 'clientdata') + achievementsGainedList);
+		await AchievementSync.markSeen(achievementIds);
 		
 		let AchievementList = JSON.parse(game.settings.get('farchievements', 'achievementdataNEW'));
-		let achievementsToGain = achievementsGainedList.split("||||%%%||||");
 	
 		let showPopup = game.settings.get('farchievements', 'EnableAchievementPopup');
 		let disableBanner = game.settings.get('farchievements', 'DisableAchievementBanner');
 		
-		for (let i = 0; i < achievementsToGain.length; i++) {
+		for (let i = 0; i < achievementIds.length; i++) {
 			await AchievementSync.sleep(100);
 			if (runId !== AchievementSync.animationRunId) return;
 	
-			let AchievementToGain = AchievementList.find(ach => ach.name == achievementsToGain[i]);
-			if (AchievementToGain == null) return;
+			let AchievementToGain = AchievementList.find(ach => ach.id === achievementIds[i]);
+			if (AchievementToGain == null) continue;
 	
 			displayMyNewAchievementInChat(AchievementToGain.name);
 	
@@ -918,33 +1033,24 @@ class AchievementSync{
 			return;
 		}
 		else{//IF USER IS PLAYER
-			//FOR EACH ACHIEVEMENT IF NOT IN CLIENTDATA PLAY ANIMATION AND ADD IT
-			let AchievementList = JSON.parse(game.settings.get('farchievements', 'achievementdataNEW'));
-			let existingAchievements = game.settings.get('farchievements', 'clientdata');
-			let AchievementsToPlay = "";
-			// How many times each repeatable achievement had been announced to this player.
-			const seenKey = `${game.world.id}.${game.userId}`;
-			let allSeen = {};
-			try { allSeen = JSON.parse(game.settings.get('farchievements', 'seenCounts')) || {}; } catch (error) {}
-			const seen = allSeen[seenKey] ?? {};
-			
-			AchievementList.forEach(function (achievement, index) {
+			//PLAY EVERY OWNED ACHIEVEMENT (OR REPETITION) NOT SHOWN YET, TRACKED BY ID
+			let AchievementList = JSON.parse(game.settings.get('farchievements', 'achievementdataNEW') || '[]');
+			// Wait until the GM's client has numbered the achievements.
+			if (AchievementList.some(achievement => !Number.isInteger(achievement.id))) return;
+			const seen = AchievementSync.readAllSeen()[AchievementSync.seenKey()] ?? AchievementSync.seenFromNames(AchievementList);
+			const AchievementsToPlay = [];
+
+			for (const achievement of AchievementList) {
 				const count = Achievement.countFor(achievement, game.userId);
-				if (!count) {
-					delete seen[achievement.name];
-					return;
-				}
-				const isNew = !existingAchievements.includes(achievement.name);
-				const isRepeat = !!achievement.repeatable && count > (seen[achievement.name] ?? 1);
-				seen[achievement.name] = count;
-				if (isNew || isRepeat) AchievementsToPlay += achievement.name + "||||%%%||||";
-			});
-			allSeen[seenKey] = seen;
-			game.settings.set('farchievements', 'seenCounts', JSON.stringify(allSeen));
-			if(AchievementsToPlay != ""){
-				let amount = AchievementsToPlay.split("||||%%%||||").length -1;
+				if (!count) delete seen[achievement.id];
+				else if (!(achievement.id in seen) || (achievement.repeatable && count > seen[achievement.id])) AchievementsToPlay.push(achievement.id);
+				else seen[achievement.id] = count;
+			}
+			AchievementSync.writeSeen(seen);
+			if(AchievementsToPlay.length){
+				let amount = AchievementsToPlay.length;
 				if(skip == true){
-					game.settings.set('farchievements', 'clientdata', game.settings.get('farchievements', 'clientdata') + AchievementsToPlay);
+					AchievementSync.markSeen(AchievementsToPlay);
 					return;
 				}
 				if(start && amount > 0){
@@ -966,7 +1072,7 @@ class AchievementSync{
 								icon: '<i class="fas fa-times"></i>',
 								label: `${game.i18n.localize('Farchievements.Html.SanitySaver.ButtonSkip')}`,
 								callback: () => {
-									game.settings.set('farchievements', 'clientdata', game.settings.get('farchievements', 'clientdata') + AchievementsToPlay);
+									AchievementSync.markSeen(AchievementsToPlay);
 								}
 							}
 						}
@@ -992,7 +1098,7 @@ Hooks.on('renderSceneNavigation', async function() {
 			banner = "background: url("+style+")!important;";
 		
 		let bannerstyle = 'top: -200px; '+banner+' background-position: center!important; display: flex;  background-size: 100% 100% !important;';
-		var el = `<div id="Achievementbar" style="display: none;" class="Achievementbar"><div id="FoundryAchievements" class="FoundryAchievementsBanner" style="`+bannerstyle+`"><img id="AchievementIMG" class="AchievementIMG" src="modules/farchievements/standardIcon.PNG"></img><p class="AchievementText"><label class="AchievementTextLabel">${game.i18n.localize('Farchievements.NewAchievement')}</label> (${game.i18n.localize('Farchievements.Achievement')}) </p><i class="Shiny"></i></div></div>`;
+		var el = `<div id="Achievementbar" style="display: none;" class="Achievementbar"><div id="FoundryAchievements" class="FoundryAchievementsBanner" style="`+bannerstyle+`"><img id="AchievementIMG" class="AchievementIMG" src="modules/farchievements/assets/icons/standardIcon.PNG"></img><p class="AchievementText"><label class="AchievementTextLabel">${game.i18n.localize('Farchievements.NewAchievement')}</label> (${game.i18n.localize('Farchievements.Achievement')}) </p><i class="Shiny"></i></div></div>`;
 		document.getElementById("notifications").innerHTML = el;
 });
 Hooks.on('renderSidebar', function() {
@@ -1092,11 +1198,7 @@ Hooks.on('createChatMessage', async (chatMessage) => {
         });
 
         if (hasAchievementUpdated || hasChainReset) {
-            await game.settings.set(
-                'farchievements',
-                'achievementdataNEW',
-                JSON.stringify(achievementList)
-            );
+            await farchievementsSave(achievementList);
         }
 
         if (hasAchievementUpdated) SendSyncMessage();
@@ -1106,7 +1208,11 @@ Hooks.on('createChatMessage', async (chatMessage) => {
 Hooks.on('ready', async function() {
 	//START MIGRATION
 	if(game.user.isGM && game.settings.get('farchievements', 'achievementdataNEW') == ""){
-		Farchievements.MigrateAchievements();
+		await Farchievements.MigrateAchievements();
+	}
+	// Bring data saved by earlier versions up to date.
+	if(game.user.isGM && (!game.users.activeGM || game.users.activeGM.id === game.user.id)){
+		await farchievementsUpdateAssetPaths();
 	}
 	//sync achievements
 	if(!game.user.isGM)
@@ -1183,11 +1289,13 @@ window.farchievements_DEBUG_Reset_EVERYTHING = async function resetSettings(){
 	await game.settings.set('farchievements', 'achievementdataNEW',"");
 	await game.settings.set('farchievements', 'clientdataSYNC',"");
 	await game.settings.set('farchievements', 'clientdata', "");
+	await game.settings.set('farchievements', 'seenById', "{}");
 }
 window.farchievements_DEBUG_Reset_PlayerAchievements = async function resetPlayers(){
 	if(!game.user.isGM) return;
 	await game.settings.set('farchievements', 'clientdataSYNC',"");
 	await game.settings.set('farchievements', 'clientdata', "");
+	await game.settings.set('farchievements', 'seenById', "{}");
 	location.reload();
 }
 //PUBLICLY ACCESSIBLE FUNCTIONS		
@@ -1198,52 +1306,17 @@ window.Farchievements = class Farchievement{
 	static Render (){
 		$("#SettingsAchievementsButton").click()
 	}
+	// Names based shortcuts over Award and Revoke (macros.js).
 	static async AddAchievement(AchievementName, PlayerName){
-		if(!game.user.isGM) return;
-		let data = game.settings.get('farchievements', 'achievementdata').split(';;;');
-		let AchievementID, PlayerID;
-		for(let i = 0; i < game.settings.get('farchievements', 'achievementdata').split(';;;').length; i++){
-			if(AchievementName == game.settings.get('farchievements', 'achievementdata').split(';;;')[i].split('////')[0].split(":::")[1]){
-				AchievementID = game.settings.get('farchievements', 'achievementdata').split(';;;')[i].split('////')[0].split(":::")[0] - 1;
-			}
-		}
-		PlayerID = game.users.getName(PlayerName).id;
-
-		if(PlayerID == null){
-			ui.notifications.warn('Farchievements | ' + game.i18n.localize('Farchievements.Notification.CheckPlayer'))
-			return;
-		}
-		if(AchievementID == null){
-			ui.notifications.warn('Farchievements | ' + game.i18n.localize('Farchievements.Notification.CheckAchievement'))
-			return;
-		}
-		addAchievementFromCommand(AchievementID, PlayerID);
+		const player = game.users.getName(PlayerName);
+		if (!player) return void ui.notifications.warn('Farchievements | ' + game.i18n.localize('Farchievements.Notification.CheckPlayer'));
+		return window.Farchievements.Award(AchievementName, player.id);
 	}
 	static async RemoveAchievement(AchievementName, PlayerName) {
-		if (!game.user.isGM) return;
-	
-		let achievementList = JSON.parse(game.settings.get('farchievements', 'achievementdataNEW')); // Get the achievement list
-		let AchievementToRemove = achievementList.find(ach => ach.name === AchievementName); // Find the specific achievement
-		let PlayerID = game.users.getName(PlayerName).id; // Get the player ID
-	
-		if (PlayerID == null) {
-			ui.notifications.warn('Farchievements | ' + game.i18n.localize('Farchievements.Notification.CheckPlayer'));
-			return;
-		}
-	
-		if (AchievementToRemove == null) {
-			ui.notifications.warn('Farchievements | ' + game.i18n.localize('Farchievements.Notification.CheckAchievement'));
-			return;
-		}
-	
-		// Call the removePlayer method to remove the player from the achievement
-		AchievementToRemove.removePlayer(PlayerID);
-	
-		// Save the updated achievement list back to the settings
-		game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(achievementList));
-	
-		ui.notifications.notify(game.i18n.format('Farchievements.Notification.Removed', { achievement: AchievementName, player: PlayerName }));
-	}	
+		const player = game.users.getName(PlayerName);
+		if (!player) return void ui.notifications.warn('Farchievements | ' + game.i18n.localize('Farchievements.Notification.CheckPlayer'));
+		return window.Farchievements.Revoke(AchievementName, player.id, { all: true });
+	}
 	static async MigrateAchievements(){
 		await ui.notifications.notify('Farchievements | ' + game.i18n.localize('Farchievements.Notification.MigrationStart'));
 		await game.settings.set('farchievements', 'currentPage', 1);
@@ -1279,7 +1352,7 @@ window.Farchievements = class Farchievement{
 		}
 		let data = JSON.stringify(AchievementList);
 		//let TestData = JSON.parse(data);
-		game.settings.set('farchievements', 'achievementdataNEW', data);
+		await farchievementsSave(data);
 		await ui.notifications.notify('Farchievements | ' + game.i18n.localize('Farchievements.Notification.MigrationDone'));
 
 	}
@@ -1579,6 +1652,8 @@ async function displayMyNewAchievementInChat(newAchievements){
 Hooks.on("renderChatMessageHTML", (chatMessage, html) => {
     if (html.querySelector(".achGainedChatText")) {
         html.classList.add("achievementChatDisplayMessage");
+        // Older chat cards keep the icon's previous path.
+        html.querySelectorAll("img").forEach(img => img.setAttribute("src", farchievementsAssetPath(img.getAttribute("src"))));
     }
 });
 
@@ -1602,6 +1677,13 @@ async function openFarchievementsForUser(userId) {
 	await game.settings.set('farchievements', 'loadSettingsForPlayer', userId);
 	Achievements.initializeAchievements(null, { preserveSelectedPlayer: true });
 }
+
+// Window helpers for macros.js.
+globalThis.farchievementsInternals = {
+	open: () => Achievements.initializeAchievements(null),
+	openForUser: userId => openFarchievementsForUser(userId),
+	refresh: () => { if (Achievements.AchievementsScreen?.rendered) Achievements.AchievementsScreen.render(); }
+};
 
 Hooks.on("getUserContextOptions", (...args) => {
 	const options = args.find(Array.isArray);

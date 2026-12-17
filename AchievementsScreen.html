@@ -284,7 +284,7 @@
 			bar.id = 'Achievementbar';
 			bar.className = 'Achievementbar';
 			bar.style.display = 'none';
-			bar.innerHTML = `<div id="FoundryAchievements" class="FoundryAchievementsBanner" style="${bannerStyle}"><img id="AchievementIMG" class="AchievementIMG" src="modules/farchievements/standardIcon.PNG"></img><p class="AchievementText"><label class="AchievementTextLabel">${game.i18n.localize('Farchievements.NewAchievement')}</label> (${game.i18n.localize('Farchievements.Achievement')}) </p><i class="Shiny"></i></div>`;
+			bar.innerHTML = `<div id="FoundryAchievements" class="FoundryAchievementsBanner" style="${bannerStyle}"><img id="AchievementIMG" class="AchievementIMG" src="modules/farchievements/assets/icons/standardIcon.PNG"></img><p class="AchievementText"><label class="AchievementTextLabel">${game.i18n.localize('Farchievements.NewAchievement')}</label> (${game.i18n.localize('Farchievements.Achievement')}) </p><i class="Shiny"></i></div>`;
 			document.body.appendChild(bar);
 			return { bar, banner: document.getElementById('FoundryAchievements') };
 		}
@@ -1036,7 +1036,7 @@
 				achievement.addProgress(playerId, Number(changeAmount) || 0);
 				AchievementData[updatedAchievementIndex] = achievement;
 
-				await game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(AchievementData));
+				await farchievementsSave(AchievementData);
 
 				// Sync only when the counter actually awards the achievement.
 				if (achievement.getCount(playerId) > previousCount) await SendSyncMessage();
@@ -1061,7 +1061,7 @@
 				achievement.unearn(playerId);
 			}
 			AchievementData[index] = achievement;
-			await game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(AchievementData));
+			await farchievementsSave(AchievementData);
 			// Same as the player toggle: the GM pushes the change with the sync button.
 			if (document.getElementById('AchPlayerNav').className == "AchPlayerNav") {
 				$('#achsyncnormalmode').html('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="' + game.i18n.localize('Farchievements.Html.PushChangesNow') + '"></i>');
@@ -1556,7 +1556,7 @@
 			[AchievementData[sourceIndex], AchievementData[targetIndex]] =
 				[AchievementData[targetIndex], AchievementData[sourceIndex]];
 
-			await game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(AchievementData));
+			await farchievementsSave(AchievementData);
 			await loadAchievementsEditMode();
 			return false;
 		}
@@ -1654,7 +1654,7 @@
 			AchievementData[achievementIndex] = achievement;
 
 			// Save only the modified data back to game settings
-			await game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(AchievementData));
+			await farchievementsSave(AchievementData);
 
 			if (document.getElementById('AchPlayerNav').className == "AchPlayerNav") {
 				await game.settings.set('farchievements', 'loadSettingsForPlayer', playerID);
@@ -1680,7 +1680,7 @@
 			let len = +AchievementData.length+1;
 			let newAch = new Achievement(game.i18n.localize('Farchievements.Achievement')+' '+len, "", game.settings.get('farchievements', 'standarticon'), []);
 			AchievementData.push(newAch);
-			await game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(AchievementData));
+			await farchievementsSave(AchievementData);
 			loadAchievementsEditMode();
 		}
 		async function deleteAchievement(achievementName) {
@@ -1692,7 +1692,7 @@
 				return;
 			}
 			AchievementData.splice(achievementIndex, 1);
-			await game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(AchievementData));
+			await farchievementsSave(AchievementData);
 			loadAchievementsEditMode();
 		}
 				async function setAchievementImg(achievementname) {
@@ -1800,7 +1800,7 @@
 									ui.notifications.notify(notificationPrefix + game.i18n.localize('Farchievements.Notification.NoChange'));
 									return false;
 								}
-								await game.settings.set('farchievements', 'achievementdataNEW', normalized);
+								await farchievementsSave(normalized, { imported: true });
 								ui.notifications.notify(notificationPrefix + game.i18n.localize('Farchievements.Notification.Overwritten'));
 								$('.achievementsscreen-window').remove();
 							} catch (error) {
@@ -2021,7 +2021,7 @@
 							ui.notifications.notify(notificationPrefix + game.i18n.localize('Farchievements.Notification.NoChange'));
 							return;
 						}
-						await game.settings.set('farchievements', 'achievementdataNEW', normalized);
+						await farchievementsSave(normalized, { imported: true });
 						ui.notifications.notify(notificationPrefix + game.i18n.localize('Farchievements.Notification.Overwritten'));
 						$('.achievementsscreen-window').remove();
 						$('.ImportExportWindow').remove();
@@ -2128,7 +2128,7 @@
 					if (className) card.classList.add(className);
 				}
 			}
-			await game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(AchievementData));
+			await farchievementsSave(AchievementData);
 
 			if (reload) {
 				loadAchievementsEditMode(); // RELOAD ACHIEVEMENTS TO DISPLAY CHANGES

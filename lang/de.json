@@ -300,5 +300,31 @@
     "Farchievements.Settings.lastSortType": {
         "Text": "Letzte Sortierung",
         "Hint": "Speichert die gewählte Sortierung."
-    }
+    },
+    "Farchievements.Macros.award": "Erfolg vergeben",
+    "Farchievements.Macros.revoke": "Erfolg entziehen",
+    "Farchievements.Macros.progress": "Fortschritt hinzufügen",
+    "Farchievements.Macros.viewPlayer": "Erfolge eines Spielers ansehen",
+    "Farchievements.Macros.scoreboard": "Punktetafel posten",
+    "Farchievements.Macros.sync": "Erfolge synchronisieren",
+    "Farchievements.Macros.open": "Erfolge öffnen",
+    "Farchievements.Macros.Players": "Spieler",
+    "Farchievements.Macros.Player": "Spieler",
+    "Farchievements.Macros.Accept": "OK",
+    "Farchievements.Macros.Cancel": "Abbrechen",
+    "Farchievements.Macros.AllRepetitions": "Alle Wiederholungen entfernen",
+    "Farchievements.Macros.Amount": "Menge (negativ zum Abziehen)",
+    "Farchievements.Macros.NoAchievements": "Es gibt noch keine Erfolge.",
+    "Farchievements.Macros.NoCounters": "Es gibt keine Zähler-Erfolge.",
+    "Farchievements.Macros.NoPlayers": "In dieser Welt gibt es keine Spieler.",
+    "Farchievements.Macros.ChoosePlayer": "Wähle mindestens einen Spieler.",
+    "Farchievements.Macros.Unchanged": "Nichts wurde geändert.",
+    "Farchievements.Macros.Done": "„{achievement}“ aktualisiert für: {players}",
+    "Farchievements.Macros.ScoreLine": "{points} Punkte · Erfolge: {total}",
+    "Farchievements.Macros.GMOnly": "Nur die SL kann dieses Makro verwenden.",
+    "Farchievements.Macros.RestoreName": "SL-Makros",
+    "Farchievements.Macros.RestoreLabel": "Makros wiederherstellen",
+    "Farchievements.Macros.RestoreHint": "Erstellt gelöschte Farchievements-Makros neu.",
+    "Farchievements.Macros.Restored": "{count} Makros erstellt.",
+    "Farchievements.Macros.NothingToRestore": "Alle Makros sind bereits vorhanden."
 }

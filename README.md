@@ -1,5 +1,8 @@
 # Farchievements
 
+> **Note:** this module is based on [Farchievements by Handyfon](https://github.com/Handyfon/Farchievements). This repository is a fork maintained by [Gremlim](https://github.com/Gremlim/foundry-archievements).
+
+
 ![Latest Release Download Count](https://img.shields.io/github/downloads/Handyfon/Farchievements/v14.0/module.zip?color=2b82fc&label=DOWNLOADS&style=for-the-badge)
 
 [![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2Ffarchievements&colorB=006400&style=for-the-badge)](https://forge-vtt.com/bazaar#package=farchievements)
@@ -14,7 +17,7 @@
 
 <b>Create and reward players with achievements:</b>
 
-![omniview](./omniview.gif)
+![omniview](./assets/screenshots/omniview.gif)
 
 ## Installation
 
@@ -24,11 +27,27 @@ To install this module manually:
 1.  Inside the Foundry "Configuration and Setup" screen, click "Add-on Modules"
 2.  Click "Install Module"
 3.  In the "Manifest URL" field, paste the following url:
-`https://github.com/Handyfon/Farchievements/releases/latest/download/module.json`
+`https://github.com/Gremlim/foundry-archievements/releases/latest/download/module.json`
 4.  Click 'Install' and wait for installation to complete
 5.  Don't forget to enable the module in game using the "Manage Module" button
 
 # Features
+
+## GM macros
+
+The first time the module loads in a world it creates a `Farchievements` macro folder for the GM:
+
+| Macro | What it does |
+|---|---|
+| Award achievement | Gives an achievement to one or several players |
+| Take achievement back | Removes one repetition, or all of them |
+| Add progress | Adds or subtracts progress on counter achievements |
+| View a player's achievements | Opens the window on that player |
+| Post scoreboard | Posts the ranking to the chat |
+| Push changes | Syncs the achievements to the players |
+| Open achievements | Opens the module window |
+
+Deleted macros can be restored from the module settings. Scripts can also call `Farchievements.Award(name, playerIds)`, `Farchievements.Revoke(name, playerIds, { all })` and `Farchievements.Progress(name, playerIds, amount)`.
 
 <h1>Images and Gifs:</h1>
 <div>

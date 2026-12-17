@@ -300,5 +300,31 @@
     "Farchievements.Settings.lastSortType": {
         "Text": "Last sort type",
         "Hint": "Holds the selected sort order."
-    }
+    },
+    "Farchievements.Macros.award": "Award achievement",
+    "Farchievements.Macros.revoke": "Take achievement back",
+    "Farchievements.Macros.progress": "Add progress",
+    "Farchievements.Macros.viewPlayer": "View a player's achievements",
+    "Farchievements.Macros.scoreboard": "Post scoreboard",
+    "Farchievements.Macros.sync": "Push achievement changes",
+    "Farchievements.Macros.open": "Open achievements",
+    "Farchievements.Macros.Players": "Players",
+    "Farchievements.Macros.Player": "Player",
+    "Farchievements.Macros.Accept": "Accept",
+    "Farchievements.Macros.Cancel": "Cancel",
+    "Farchievements.Macros.AllRepetitions": "Remove all repetitions",
+    "Farchievements.Macros.Amount": "Amount (negative to subtract)",
+    "Farchievements.Macros.NoAchievements": "There are no achievements yet.",
+    "Farchievements.Macros.NoCounters": "There are no counter achievements.",
+    "Farchievements.Macros.NoPlayers": "There are no players in this world.",
+    "Farchievements.Macros.ChoosePlayer": "Choose at least one player.",
+    "Farchievements.Macros.Unchanged": "Nothing changed.",
+    "Farchievements.Macros.Done": "\"{achievement}\" updated for: {players}",
+    "Farchievements.Macros.ScoreLine": "{points} points · achievements: {total}",
+    "Farchievements.Macros.GMOnly": "Only the GM can use this macro.",
+    "Farchievements.Macros.RestoreName": "GM macros",
+    "Farchievements.Macros.RestoreLabel": "Restore macros",
+    "Farchievements.Macros.RestoreHint": "Creates again any Farchievements macro that has been deleted.",
+    "Farchievements.Macros.Restored": "{count} macros created.",
+    "Farchievements.Macros.NothingToRestore": "All macros already exist."
 }

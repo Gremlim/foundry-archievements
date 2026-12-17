@@ -1,5 +1,22 @@
 # Changelog
 
+## 15.5.0
+- Changed: images and sounds moved to `assets/` (`icons`, `banners`, `backgrounds`, `sounds`, `screenshots`). Paths saved in existing worlds are updated when the GM joins.
+
+## 15.4.0
+- Changed: achievements now have a numeric id, assigned automatically and never reused. What each player has already seen is stored by id and by world.
+- Fix: renaming an achievement no longer shows its banner again.
+- Fix: an achievement taken away and awarded again is announced again.
+
+## 15.3.1
+- Fix: no banner for an achievement whose name is part of one already seen (for example "Achievement 1" after "Achievement 10").
+
+## 15.3.0
+- New: GM macros, created in a "Farchievements" macro folder the first time the module loads in a world: award, take back, add progress, view a player, post the scoreboard, sync and open. A settings button restores deleted ones.
+- New: script API `Farchievements.Award`, `Revoke`, `Progress`, `Scores` and `CreateMacros`.
+- Fix: `Farchievements.AddAchievement` and `RemoveAchievement` did not work with current data.
+- README: note that this module is based on Handyfon's Farchievements.
+
 ## 15.2.0
 - New: Spanish translation (`lang/es.json`).
 - Texts that were written in English inside the code now come from the language files (window controls, sort options, editor, popup, chat card, notifications, banner animation names).
