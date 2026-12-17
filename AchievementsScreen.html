@@ -7,21 +7,21 @@
 		</label>
 	</div>
 	<div class="SimulateBanner" id="hiddenforuser5" style="display: none;">
-		<label class="AchSwitch SimulateBannerSwitch" title="Right-click an achievement to play its unlock banner on your screen (GM only).">
-			Simulate Banner<input id="SimulateBannerInput" type="checkbox" onchange="toggleSimulateBanner()">
+		<label class="AchSwitch SimulateBannerSwitch" title="{{localize 'Farchievements.UI.SimulateBannerTitle'}}">
+			{{localize 'Farchievements.UI.SimulateBanner'}}<input id="SimulateBannerInput" type="checkbox" onchange="toggleSimulateBanner()">
 		</label>
 	</div>
 	<div class="BannerStylePicker" id="hiddenforuser6" style="display: none;">
-		<label class="AchSwitch BannerStyleSwitch" title="Default banner animation. Per-achievement overrides set in edit mode take priority.">
-			<span class="bannerStyleLabel">Style</span>
+		<label class="AchSwitch BannerStyleSwitch" title="{{localize 'Farchievements.UI.StyleTitle'}}">
+			<span class="bannerStyleLabel">{{localize 'Farchievements.UI.Style'}}</span>
 			<select id="BannerStylePickerSelect" onchange="setDefaultBannerAnimation()">
-				<option value="slidein">Drop &amp; Hold</option>
-				<option value="fadeOut">Soft Fade</option>
-				<option value="xboxPop">Corner Snap</option>
-				<option value="psTrophy">Glass Slide</option>
-				<option value="darkSouls">Ominous Reveal</option>
-				<option value="cyberpunkGlitch">Neon Glitch</option>
-				<option value="skyrimReveal">Carved Bloom</option>
+				<option value="slidein">{{localize 'Farchievements.BannerAnim.slidein.Name'}}</option>
+				<option value="fadeOut">{{localize 'Farchievements.BannerAnim.fadeOut.Name'}}</option>
+				<option value="xboxPop">{{localize 'Farchievements.BannerAnim.xboxPop.Name'}}</option>
+				<option value="psTrophy">{{localize 'Farchievements.BannerAnim.psTrophy.Name'}}</option>
+				<option value="darkSouls">{{localize 'Farchievements.BannerAnim.darkSouls.Name'}}</option>
+				<option value="cyberpunkGlitch">{{localize 'Farchievements.BannerAnim.cyberpunkGlitch.Name'}}</option>
+				<option value="skyrimReveal">{{localize 'Farchievements.BannerAnim.skyrimReveal.Name'}}</option>
 			</select>
 		</label>
 	</div>
@@ -293,12 +293,12 @@
 				const data = JSON.parse(game.settings.get('farchievements', 'achievementdataNEW'));
 				const ach = data.find(a => a.name === achievementName);
 				if (!ach) {
-					ui.notifications.warn("Farchievements | Achievement not found: " + achievementName);
+					ui.notifications.warn('Farchievements | ' + game.i18n.format('Farchievements.Notification.NotFound', { name: achievementName }));
 					return;
 				}
 				const { bar, banner } = ensureBannerElements();
 				if (!bar || !banner) {
-					ui.notifications.warn("Farchievements | Banner element missing — open a session with a player or wait for ready.");
+					ui.notifications.warn('Farchievements | ' + game.i18n.localize('Farchievements.Notification.BannerMissing'));
 					return;
 				}
 				const anim = ach.bannerAnimation || game.settings.get('farchievements', 'bannerAnimation');
@@ -307,7 +307,7 @@
 					: { dur: 13, preDelay: anim === 'slidein' ? 1800 : 0, sound: anim === 'fadeOut' ? 'sound' : 'stinger' };
 				const dur  = meta.dur;
 				const icon = ach.image || game.settings.get('farchievements', 'standarticon');
-				const preText = game.settings.get('farchievements', 'achpretext') || '';
+				const preText = farchievementsSettingText('achpretext') || '';
 
 				document.getElementsByClassName('AchievementText')[0].innerHTML =
 					`<label class="AchievementTextLabel">${preText}</label>` + ach.name;
@@ -342,7 +342,7 @@
 				bar.style.setProperty('display', 'none');
 			} catch (err) {
 				console.error("Farchievements | simulateBannerFor failed:", err);
-				ui.notifications.error("Farchievements | Simulate banner failed: " + err.message);
+				ui.notifications.error('Farchievements | ' + game.i18n.format('Farchievements.Notification.SimulateFailed', { error: err.message }));
 			}
 		}
 		function getActivePlayer() {
@@ -370,8 +370,8 @@
 			document.getElementById("lastPageLabel").style.visibility = currentPage > 1 ? "visible" : "hidden";
 			document.getElementById("nextPageLabel").style.visibility = currentPage < totalPages ? "visible" : "hidden";
 
-			document.getElementById("lastPageLabel").innerText = `Page ${currentPage - 1}`;
-			document.getElementById("nextPageLabel").innerText = `Page ${currentPage + 1} / ${totalPages}`;
+			document.getElementById("lastPageLabel").innerText = game.i18n.format('Farchievements.UI.Page', { page: currentPage - 1 });
+			document.getElementById("nextPageLabel").innerText = game.i18n.format('Farchievements.UI.PageOf', { page: currentPage + 1, total: totalPages });
 		}
 
 		function reloadAchievements(){
@@ -560,7 +560,7 @@
 			try{
 				AchievementList = await loadSearchAndSortAchievements(AchievementList);
 			} catch(e){
-				ui.notifications.error("Farchievements | Couldn't load your data");
+				ui.notifications.error('Farchievements | ' + game.i18n.localize('Farchievements.Notification.CouldNotLoad'));
 				console.log(e);
 			return;
 			}
@@ -576,18 +576,18 @@
 				toolbar.className = "ach-toolbar";
 				toolbar.innerHTML = `
 					<select id="sortAchievementsDropdown" class="ach-sort-dropdown" onchange="updateSortType()">
-						<option class="achSortOption" value="default">Default</option>
-						<option class="achSortOption" value="nameAsc">Name ↑</option>
-						<option class="achSortOption" value="nameDesc">Name ↓</option>
-						<option class="achSortOption" value="gainedAsc">Gained Time ↑</option>
-						<option class="achSortOption" value="gainedDesc">Gained Time ↓</option>
-						<option class="achSortOption" value="colorAsc">Color ↑</option>
-						<option class="achSortOption" value="colorDesc">Color ↓</option>
-						<option class="achSortOption" value="pointsAsc">Points ↑</option>
-						<option class="achSortOption" value="pointsDesc">Points ↓</option>
+						<option class="achSortOption" value="default">${game.i18n.localize('Farchievements.Sort.default')}</option>
+						<option class="achSortOption" value="nameAsc">${game.i18n.localize('Farchievements.Sort.name')} ↑</option>
+						<option class="achSortOption" value="nameDesc">${game.i18n.localize('Farchievements.Sort.name')} ↓</option>
+						<option class="achSortOption" value="gainedAsc">${game.i18n.localize('Farchievements.Sort.gained')} ↑</option>
+						<option class="achSortOption" value="gainedDesc">${game.i18n.localize('Farchievements.Sort.gained')} ↓</option>
+						<option class="achSortOption" value="colorAsc">${game.i18n.localize('Farchievements.Sort.color')} ↑</option>
+						<option class="achSortOption" value="colorDesc">${game.i18n.localize('Farchievements.Sort.color')} ↓</option>
+						<option class="achSortOption" value="pointsAsc">${game.i18n.localize('Farchievements.Sort.points')} ↑</option>
+						<option class="achSortOption" value="pointsDesc">${game.i18n.localize('Farchievements.Sort.points')} ↓</option>
 					</select>
 					<input type="text" id="viewModeSearchBar" class="ach-search-bar" 
-						placeholder="Search achievements..." onkeyup="updateSearchTerm()">
+						placeholder="${game.i18n.localize('Farchievements.UI.SearchPlaceholder')}" onkeyup="updateSearchTerm()">
 
 				`;
 
@@ -746,7 +746,7 @@
 								} else if (game.settings.get('farchievements', 'ShowSecretAsUnknown')) {
 									// Reveal nothing but the fact that it exists.
 									maskedSecret = true;
-									name = game.settings.get('farchievements', 'UnknownName');
+									name = farchievementsSettingText('UnknownName');
 									description = game.settings.get('farchievements', 'UnknownDes');
 									icon = game.settings.get('farchievements', 'mystery');
 									color = '#9e9e9e';
@@ -768,7 +768,7 @@
 									displayOptions = "display:none;";
 								}
 								if (!game.settings.get('farchievements', 'AlwaysShowName') && document.getElementById('AchSwitchInput').checked == false) {
-									name = game.settings.get('farchievements', 'UnknownName');
+									name = farchievementsSettingText('UnknownName');
 								}
 								if (!game.settings.get('farchievements', 'AlwaysShowDes') && document.getElementById('AchSwitchInput').checked == false) {
 									description = game.settings.get('farchievements', 'UnknownDes');
@@ -1064,7 +1064,7 @@
 			await game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(AchievementData));
 			// Same as the player toggle: the GM pushes the change with the sync button.
 			if (document.getElementById('AchPlayerNav').className == "AchPlayerNav") {
-				$('#achsyncnormalmode').html('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="Click to push changes right now"></i>');
+				$('#achsyncnormalmode').html('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="' + game.i18n.localize('Farchievements.Html.PushChangesNow') + '"></i>');
 				await loadAchievements();
 			} else {
 				await loadAchievementsEditMode();
@@ -1189,7 +1189,7 @@
 			try {
 				AchievementList = await loadSearchAndSortAchievements();
 			} catch (e) {
-				ui.notifications.error("Farchievements | Couldn't load your data");
+				ui.notifications.error('Farchievements | ' + game.i18n.localize('Farchievements.Notification.CouldNotLoad'));
 				console.error(e);
 				return;
 			}
@@ -1344,13 +1344,13 @@
 											<label>${langBannerStyle}:</label>
 											<select class="AchBannerStyleSelect" id="achievementBanner${name}" onchange="updateAchievement(12, '${name}')">
 												<option value="" ${!AchievementList[i].bannerAnimation ? 'selected' : ''}>${langBannerDefault}</option>
-												<option value="slidein"         ${AchievementList[i].bannerAnimation === 'slidein'         ? 'selected' : ''}>Drop &amp; Hold</option>
-												<option value="fadeOut"         ${AchievementList[i].bannerAnimation === 'fadeOut'         ? 'selected' : ''}>Soft Fade</option>
-												<option value="xboxPop"         ${AchievementList[i].bannerAnimation === 'xboxPop'         ? 'selected' : ''}>Corner Snap</option>
-												<option value="psTrophy"        ${AchievementList[i].bannerAnimation === 'psTrophy'        ? 'selected' : ''}>Glass Slide</option>
-												<option value="darkSouls"       ${AchievementList[i].bannerAnimation === 'darkSouls'       ? 'selected' : ''}>Ominous Reveal</option>
-												<option value="cyberpunkGlitch" ${AchievementList[i].bannerAnimation === 'cyberpunkGlitch' ? 'selected' : ''}>Neon Glitch</option>
-												<option value="skyrimReveal"    ${AchievementList[i].bannerAnimation === 'skyrimReveal'    ? 'selected' : ''}>Carved Bloom</option>
+												<option value="slidein"         ${AchievementList[i].bannerAnimation === 'slidein'         ? 'selected' : ''}>${game.i18n.localize('Farchievements.BannerAnim.slidein.Name')}</option>
+												<option value="fadeOut"         ${AchievementList[i].bannerAnimation === 'fadeOut'         ? 'selected' : ''}>${game.i18n.localize('Farchievements.BannerAnim.fadeOut.Name')}</option>
+												<option value="xboxPop"         ${AchievementList[i].bannerAnimation === 'xboxPop'         ? 'selected' : ''}>${game.i18n.localize('Farchievements.BannerAnim.xboxPop.Name')}</option>
+												<option value="psTrophy"        ${AchievementList[i].bannerAnimation === 'psTrophy'        ? 'selected' : ''}>${game.i18n.localize('Farchievements.BannerAnim.psTrophy.Name')}</option>
+												<option value="darkSouls"       ${AchievementList[i].bannerAnimation === 'darkSouls'       ? 'selected' : ''}>${game.i18n.localize('Farchievements.BannerAnim.darkSouls.Name')}</option>
+												<option value="cyberpunkGlitch" ${AchievementList[i].bannerAnimation === 'cyberpunkGlitch' ? 'selected' : ''}>${game.i18n.localize('Farchievements.BannerAnim.cyberpunkGlitch.Name')}</option>
+												<option value="skyrimReveal"    ${AchievementList[i].bannerAnimation === 'skyrimReveal'    ? 'selected' : ''}>${game.i18n.localize('Farchievements.BannerAnim.skyrimReveal.Name')}</option>
 											</select>
 										</div>
 									</div>`;
@@ -1360,13 +1360,13 @@
 											<label>${langCardStyle}:</label>
 											<select class="AchCardStyleSelect" id="achievementCardStyle${name}" onchange="updateAchievement(13, '${name}')">
 												<option value="" ${!selectedCardStyle ? 'selected' : ''}>${langCardStyleDefault}</option>
-												<option value="gold"        ${selectedCardStyle === 'gold'        ? 'selected' : ''}>Gold</option>
-												<option value="silver"      ${selectedCardStyle === 'silver'      ? 'selected' : ''}>Silver</option>
-												<option value="bronze"      ${selectedCardStyle === 'bronze'      ? 'selected' : ''}>Bronze</option>
-												<option value="green"       ${selectedCardStyle === 'green'       ? 'selected' : ''}>Green</option>
-												<option value="red"         ${selectedCardStyle === 'red'         ? 'selected' : ''}>Red</option>
-												<option value="purple"      ${selectedCardStyle === 'purple'      ? 'selected' : ''}>Purple</option>
-												<option value="holographic" ${selectedCardStyle === 'holographic' ? 'selected' : ''}>Holographic</option>
+												<option value="gold"        ${selectedCardStyle === 'gold'        ? 'selected' : ''}>${game.i18n.localize('Farchievements.CardColor.gold')}</option>
+												<option value="silver"      ${selectedCardStyle === 'silver'      ? 'selected' : ''}>${game.i18n.localize('Farchievements.CardColor.silver')}</option>
+												<option value="bronze"      ${selectedCardStyle === 'bronze'      ? 'selected' : ''}>${game.i18n.localize('Farchievements.CardColor.bronze')}</option>
+												<option value="green"       ${selectedCardStyle === 'green'       ? 'selected' : ''}>${game.i18n.localize('Farchievements.CardColor.green')}</option>
+												<option value="red"         ${selectedCardStyle === 'red'         ? 'selected' : ''}>${game.i18n.localize('Farchievements.CardColor.red')}</option>
+												<option value="purple"      ${selectedCardStyle === 'purple'      ? 'selected' : ''}>${game.i18n.localize('Farchievements.CardColor.purple')}</option>
+												<option value="holographic" ${selectedCardStyle === 'holographic' ? 'selected' : ''}>${game.i18n.localize('Farchievements.CardColor.holographic')}</option>
 											</select>
 										</div>
 									</div>`;
@@ -1376,10 +1376,10 @@
 										<div class="achEditProgressField fullWidth">
 											<label>${langProgressType}:</label>
 											<select id="achievementProgressType${name}" onchange="updateAchievement(8, '${name}')">
-												<option value="standard" ${progressType === 'standard' ? 'selected' : ''}>Standard</option>
-												<option value="count" ${progressType === 'count' ? 'selected' : ''}>Counter</option>
-												<option value="dice" ${progressType === 'dice' ? 'selected' : ''}>Dice</option>
-												<option value="diceChain" ${progressType === 'diceChain' ? 'selected' : ''}>DiceChain</option>
+												<option value="standard" ${progressType === 'standard' ? 'selected' : ''}>${game.i18n.localize('Farchievements.ProgressKind.standard')}</option>
+												<option value="count" ${progressType === 'count' ? 'selected' : ''}>${game.i18n.localize('Farchievements.ProgressKind.count')}</option>
+												<option value="dice" ${progressType === 'dice' ? 'selected' : ''}>${game.i18n.localize('Farchievements.ProgressKind.dice')}</option>
+												<option value="diceChain" ${progressType === 'diceChain' ? 'selected' : ''}>${game.i18n.localize('Farchievements.ProgressKind.diceChain')}</option>
 											</select>
 										</div>`;
 
@@ -1454,7 +1454,7 @@
 						<div class="achievementDeleteBar">
 							<button class="deleteAchievement" type="button" onclick="deleteAchievement(\`${toInlineTemplateString(name)}\`)">
 								<i class="fas fa-trash-alt"></i>
-								<span>Delete</span>
+								<span>${game.i18n.localize('Farchievements.UI.Delete')}</span>
 							</button>
 						</div>
 
@@ -1658,7 +1658,7 @@
 
 			if (document.getElementById('AchPlayerNav').className == "AchPlayerNav") {
 				await game.settings.set('farchievements', 'loadSettingsForPlayer', playerID);
-				$('#achsyncnormalmode').append('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="Click to push changes right now"></i>');
+				$('#achsyncnormalmode').append('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="' + game.i18n.localize('Farchievements.Html.PushChangesNow') + '"></i>');
 				loadAchievements();
 			} else {
 				loadAchievementsEditMode();
@@ -1678,7 +1678,7 @@
 			console.log("SettingACH");
 			let AchievementData = JSON.parse(await game.settings.get('farchievements', 'achievementdataNEW'));
 			let len = +AchievementData.length+1;
-			let newAch = new Achievement("Achievement "+len, "", game.settings.get('farchievements', 'standarticon'), []);
+			let newAch = new Achievement(game.i18n.localize('Farchievements.Achievement')+' '+len, "", game.settings.get('farchievements', 'standarticon'), []);
 			AchievementData.push(newAch);
 			await game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(AchievementData));
 			loadAchievementsEditMode();
@@ -1688,7 +1688,7 @@
 			let AchievementData = JSON.parse(await game.settings.get('farchievements', 'achievementdataNEW'));
 			let achievementIndex = AchievementData.findIndex(achievement => achievement.name === achievementName);
 			if (achievementIndex === -1) {
-				ui.notifications.warn("Farchievements | Achievement not found: " + achievementName);
+				ui.notifications.warn('Farchievements | ' + game.i18n.format('Farchievements.Notification.NotFound', { name: achievementName }));
 				return;
 			}
 			AchievementData.splice(achievementIndex, 1);
@@ -2055,7 +2055,7 @@
 			if (updateType === 1) { // NAME
 				let newName = sanitizeInput(document.getElementById('achievementname' + achievementname).value);
 				if (AchievementData.find(ach => ach.name == newName)) {
-					ui.notifications.warn("Farchievements | There is already an existing Achievement with the same name, added a number.");
+					ui.notifications.warn('Farchievements | ' + game.i18n.localize('Farchievements.Notification.DuplicateName'));
 					var number = AchievementData.filter(ach => ach.name.includes(newName.split("(")[0])).length;
 					newName += "(" + number + ")";
 				}
@@ -2174,14 +2174,14 @@
 	<div id="CustomAchievmentBackgroundStyling"></div>
 	<div id="AchPlayerNav" class="AchPlayerNav"></div>
 	<div id="AchievementList" onSync="loadAchievements()" class="far-grid-container" style="grid-template-rows: repeat(7, 1fr);"></div>
-	<div class="pageNav"><label id="lastPageLabel" onclick="onClickPrevPage()">Page 1</label>{{localize 'Farchievements.Html.LoadPerPage'}}:<input type="number" id="toLoadNumber" value="" onchange="ChangeLoadPerPage()"></input><label id="nextPageLabel" onclick="onClickNextPage()">Page 2</label></div>
+	<div class="pageNav"><label id="lastPageLabel" onclick="onClickPrevPage()"></label>{{localize 'Farchievements.Html.LoadPerPage'}}:<input type="number" id="toLoadNumber" value="" onchange="ChangeLoadPerPage()"></input><label id="nextPageLabel" onclick="onClickNextPage()"></label></div>
 	<div style="display:none;" class="editmodebar">
-		<label class="editmodeColumnsControl" title="Achievements per row in editor">
-			<span class="columnsLabel">Columns</span>
+		<label class="editmodeColumnsControl" title="{{localize 'Farchievements.UI.ColumnsTitle'}}">
+			<span class="columnsLabel">{{localize 'Farchievements.UI.Columns'}}</span>
 			<input type="range" id="editmodeColumnsRange" min="2" max="8" step="1" value="3" oninput="updateEditmodeColumns()">
 			<span class="columnsValue" id="editmodeColumnsValue">3</span>
 		</label>
-		<i class="fas fa-plus-square achievementsettings" onclick="addAchievement()" title="Add achievement"></i>
+		<i class="fas fa-plus-square achievementsettings" onclick="addAchievement()" title="{{localize 'Farchievements.UI.AddAchievement'}}"></i>
 		<i id="SyncAch" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="{{localize 'Farchievements.Html.PushChangesNow'}}"></i>
 	</div>
 	<!-- <i class="fas fa-minus-square achievementsettings" onclick="removeAchievement()"></i> -->

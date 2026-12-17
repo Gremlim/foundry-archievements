@@ -1,128 +1,121 @@
 {
-	"Farchievements.Settings.EnableAchievementPopup": {
-		"Text": "実績ポップアップを有効化",
-		"Hint": "有効にすると、プレイヤーが実績を解除した際にポップアップが表示されます。"
-	},
-	"Farchievements.Settings.DisableAchievementBanner": {
-		"Text": "実績バナーを無効化",
-		"Hint": "有効にすると、実績バナーのアニメーションが無効になります。"
-	},
-    "Farchievements.Settings.EnableChatBarButton" : {
-        "Text":"チャットバーボタンを有効化する",
-        "Hint": "チャットバーからFarchivementsにアクセスできるようになります。"
+    "Farchievements.Settings.EnableAchievementPopup": {
+        "Text": "実績ポップアップを有効化",
+        "Hint": "有効にすると、プレイヤーが実績を解除した際にポップアップが表示されます。"
     },
-    "Farchievements.Settings.EnableAchievementMessage" : {
+    "Farchievements.Settings.DisableAchievementBanner": {
+        "Text": "実績バナーを無効化",
+        "Hint": "有効にすると、実績バナーのアニメーションが無効になります。"
+    },
+    "Farchievements.Settings.EnableAchievementMessage": {
         "Text": "チャットメッセージを有効化する",
         "Hint": "プレイヤーがアチーブメントを獲得した際に、メッセージを投稿します。"
     },
-    "Farchievements.Settings.EnableScoreboard" : {
+    "Farchievements.Settings.EnableScoreboard": {
         "Text": "スコアボードを有効化する",
         "Hint": "プレイヤーにスコアボードを提供します。"
     },
-    "Farchievements.Settings.EnableConfettiSupport" : {
+    "Farchievements.Settings.EnableConfettiSupport": {
         "Text": "Confettiモジュールを有効化する",
         "Hint": "Confettiモジュールのサポートを有効にします。"
     },
-    "Farchievements.Settings.EnableContextButton" : {
+    "Farchievements.Settings.EnableContextButton": {
         "Text": "プレイヤーリストのコンテキストメニューのボタンを有効化する",
         "Hint": "プレイヤーリストのコンテキストメニューのボタンを有効化します。"
     },
-    "Farchievements.Settings.OmniView" : {
+    "Farchievements.Settings.OmniView": {
         "Text": "オムニビュー",
         "Hint": "オムニビュー"
     },
-    "Farchievements.Settings.GameSettingsButton" : {
+    "Farchievements.Settings.GameSettingsButton": {
         "Text": "「ゲーム設定」ボタンを有効化する",
         "Hint": "「ゲーム設定」タブ内のボタンを有効化します。"
     },
-    "Farchievements.Settings.AchievementWindowTitle" : {
+    "Farchievements.Settings.AchievementWindowTitle": {
         "Text": "タイトル",
         "Hint": "アチーブメントウィンドウのタイトルを設定します。"
     },
-    "Farchievements.Settings.PlayerBackColor" : {
+    "Farchievements.Settings.PlayerBackColor": {
         "Text": "プレイヤーの背景色",
         "Hint": "アチーブメントスクリーンの背景色としてプレイヤーカラーを使用します。"
     },
-    "Farchievements.Settings.HideUnknown" : {
+    "Farchievements.Settings.HideUnknown": {
         "Text": "不明なアチーブメントを隠す",
         "Hint": "不明なアチーブメントをプレイヤーから完全に隠します。"
     },
-    "Farchievements.Settings.UnknownName" : {
+    "Farchievements.Settings.UnknownName": {
         "Text": "不明なアチーブメント",
         "Hint": "不明なアチーブメントの標準名を設定します(空白にすると無効になります)。"
     },
-    "Farchievements.Settings.AlwaysShowName" : {
+    "Farchievements.Settings.AlwaysShowName": {
         "Text": "常に名前を表示する",
         "Hint": "常にアチーブメントの名前を表示する。"
     },
-    "Farchievements.Settings.UnknownDes" : {
+    "Farchievements.Settings.UnknownDes": {
         "Text": "不明な説明文",
         "Hint": "不明なアチーブメントの標準的な説明文を設定します(空白にすると無効になります)。"
     },
-	"Farchievements.Settings.ShowSecretAsUnknown": {
-		"Text": "シークレット実績を不明として表示",
-		"Hint": "プレイヤーにはシークレット実績の存在だけが表示され、名前・説明・アイコンは表示されません。未獲得の実績を非表示にしている場合は無効です。"
-	},
-    "Farchievements.Settings.AlwaysShowDes" : {
+    "Farchievements.Settings.ShowSecretAsUnknown": {
+        "Text": "シークレット実績を不明として表示",
+        "Hint": "プレイヤーにはシークレット実績の存在だけが表示され、名前・説明・アイコンは表示されません。未獲得の実績を非表示にしている場合は無効です。"
+    },
+    "Farchievements.Settings.AlwaysShowDes": {
         "Text": "常に説明文を表示する",
         "Hint": "アチーブメントの説明を常に表示します。"
     },
-    "Farchievements.Settings.DescriptionOnHover" : {
+    "Farchievements.Settings.DescriptionOnHover": {
         "Text": "カーソルを合わせたときに説明文を表示する",
         "Hint": "アチーブメントにカーソルを合わせた時のみ、説明文を表示します。"
     },
-
-    "Farchievements.Settings.achamount" : {
+    "Farchievements.Settings.achamount": {
         "Text": "アチーブメントの量",
-        "Hint": ""
+        "Hint": "アチーブメントの数。"
     },
-    "Farchievements.Settings.standarticon" : {
+    "Farchievements.Settings.standarticon": {
         "Text": "デフォルトのアチーブメントアイコン",
         "Hint": "デフォルトのアイコンを設定します。"
     },
-    "Farchievements.Settings.bannerBackground" : {
+    "Farchievements.Settings.bannerBackground": {
         "Text": "バナーの背景",
         "Hint": "アチーブメントバナーの背景を設定します（2000×180px）。"
     },
-    "Farchievements.Settings.achievementStinger" : {
+    "Farchievements.Settings.achievementStinger": {
         "Text": "アチーブメントスティンガー",
         "Hint": "アニメーション中に再生する音声を設定します。"
     },
-    "Farchievements.Settings.achievementStingerVolume" : {
+    "Farchievements.Settings.achievementStingerVolume": {
         "Text": "アチーブメントスティンガ―の音量",
         "Hint": "これはすべてのスティンガーが再生される音量を設定することができますが、小さめにしておくことをお勧めします。"
     },
-    "Farchievements.Settings.achpretext" : {
+    "Farchievements.Settings.achpretext": {
         "Text": "新しいアチーブメントを獲得した時の接頭辞",
         "Hint": "バナー内のアチーブメント名の前に付く接頭辞を設定します。"
     },
-    "Farchievements.Settings.greyscale" : {
+    "Farchievements.Settings.greyscale": {
         "Text": "不明なアチーブメントをグレイスケールにする",
         "Hint": "アチーブメントアイコンを表示しますが、謎のアイコンの代わりにグレースケールで表示します。"
     },
-    "Farchievements.Settings.mystery" : {
+    "Farchievements.Settings.mystery": {
         "Text": "ミステリーアイコン",
         "Hint": "不明なアチーブメントの標準的なアイコンを設定します。"
     },
-
-    "Farchievements.Settings.AchievementData" : {
+    "Farchievements.Settings.AchievementData": {
         "Text": "アチーブメントデータ (触るな！)",
         "Hint": "アチーブメントのデータは、ここに保存されています。 !!DONT TOUCH!!"
     },
-    "Farchievements.Settings.ClientDataList" : {
+    "Farchievements.Settings.ClientDataList": {
         "Text": "クライアントデータリスト (触るな！)",
         "Hint": "クライアント間で同期します。 !!DONT TOUCH!!"
     },
-    "Farchievements.Settings.ClientData" : {
+    "Farchievements.Settings.ClientData": {
         "Text": "クライアントデータ (触るな！)",
         "Hint": "あなたのクライアントのアチーブメント。 !!DONT TOUCH!!"
     },
-    "Farchievements.Settings.loadSettingsForPlayer" : {
+    "Farchievements.Settings.loadSettingsForPlayer": {
         "Text": "loadSettingsForPlayer (触るな！)",
-        "Hint": "loadSettingsForPlayer !!DONT TOUCH!!"
+        "Hint": "内部データです。 !!DONT TOUCH!!"
     },
-
-    "Farchievements.Notification":{
+    "Farchievements.Notification": {
         "Prefix": "アチーブメント | ",
         "PlayerIdChanged": "プレイヤーIDが変更され、パージされたIDを持つプレイヤー: ",
         "UserDoesNotExist": "このユーザーは存在しません。",
@@ -131,15 +124,27 @@
         "InvalidData": "このデータは無効なようです。正しいデータをコピーしてください。",
         "NoChange": "データに変化はありませんでした。",
         "Overwritten": "このワールドのアチーブメントは上書きされました。",
-        "CopiedToClipboard": "アチーブメントがクリップボードにコピーされました。"
+        "CopiedToClipboard": "アチーブメントがクリップボードにコピーされました。",
+        "OpenFailed": "実績ウィンドウを開けませんでした。詳細はコンソールを確認してください。",
+        "CheckPlayer": "プレイヤー名は正しいですか？",
+        "CheckAchievement": "実績名は正しいですか？",
+        "Removed": "プレイヤー「{player}」から実績「{achievement}」を削除しました。",
+        "MigrationStart": "旧データの移行を開始します...",
+        "MigrationDone": "移行が完了しました",
+        "NotFound": "実績「{name}」が見つかりません。",
+        "PlayerNotFound": "ID「{id}」のプレイヤーが見つかりません。",
+        "DoesNotHave": "プレイヤー「{player}」はこの実績を持っていません。",
+        "AlreadyHas": "このプレイヤーはすでに実績を持っています",
+        "BannerMissing": "バナー要素がありません。読み込みの完了を待ってください。",
+        "SimulateFailed": "バナーの試行に失敗しました：{error}",
+        "CouldNotLoad": "データを読み込めませんでした",
+        "DuplicateName": "同じ名前の実績があるため、番号を追加しました。"
     },
-
-	"Farchievements.Html.Repeatable": "繰り返し獲得可能",
-	"Farchievements.Html.MaxTimes": "最大回数",
-	"Farchievements.Html.Unlimited": "無制限",
-	"Farchievements.Html.TimesEarned": "獲得回数",
-	"Farchievements.Html.Secret": "シークレット",
-
+    "Farchievements.Html.Repeatable": "繰り返し獲得可能",
+    "Farchievements.Html.MaxTimes": "最大回数",
+    "Farchievements.Html.Unlimited": "無制限",
+    "Farchievements.Html.TimesEarned": "獲得回数",
+    "Farchievements.Html.Secret": "シークレット",
     "Farchievements.Title": "Farchievements",
     "Farchievements.Achievement": "アチーブメント",
     "Farchievements.Achievements": "アチーブメントリスト",
@@ -147,7 +152,6 @@
     "Farchievements.NewAchievement": "新しいアチーブメント:",
     "Farchievements.AchievementsSynced": "アチーブメント同期",
     "Farchievements.GainedAchivement": "獲得しました",
-
     "Farchievements.Html.SeeEverything": "全てを見る",
     "Farchievements.Html.Scoreboard": "スコアボード",
     "Farchievements.Html.GMView": "GMビュー",
@@ -155,8 +159,7 @@
     "Farchievements.Html.MyAchievements": "自分のアチーブメント",
     "Farchievements.Html.PlayersAchievements": "のアチーブメント",
     "Farchievements.Html.PushChangesNow": "クリックすると、今すぐ変更を反映します。",
-
-    "Farchievements.Html.ImportExport":{
+    "Farchievements.Html.ImportExport": {
         "Title": "Farchievementsのインポート/エクスポート",
         "Body": "これは、アチーブメントのインポートとエクスポートを行うための小さなツールです。 <b>競合の問題を考える前に、必ず全てをバックアップしてください!!</b>",
         "ClipboardOverwrite": "クリップボードからの上書き保存",
@@ -172,75 +175,130 @@
         "NoImportData": "インポートデータなし",
         "PreviewEmpty": "インポートプレビューがここに表示されます。"
     },
-    "Farchievements.Settings.ListView" : {
+    "Farchievements.Settings.ListView": {
         "Text": "リストモード",
         "Hint": "リストモードを切り替える"
     },
-    "Farchievements.Settings.ChatMessage" : {
+    "Farchievements.Settings.ChatMessage": {
         "Text": "チャットメッセージ",
         "Hint": "プレイヤーがアチーブメントを獲得するたびにチャットにメッセージを送信します。"
     },
-    "Farchievements.Settings.loadPerPage" : {
+    "Farchievements.Settings.loadPerPage": {
         "Text": "ページごとの読み込み数",
         "Hint": "一度に読み込むアチーブメントの数を設定します。"
     },
-    "Farchievements.Settings.standardBackground" : {
+    "Farchievements.Settings.standardBackground": {
         "Text": "アチーブメントビューアの標準背景",
         "Hint": "アチーブメントリストの背景を設定します。"
     },
-    "Farchievements.Settings.showAchOnStartup" : {
+    "Farchievements.Settings.showAchOnStartup": {
         "Text": "開始時にアチーブメントを表示しない",
         "Hint": "ユーザーがワールドにロードした際にアチーブメントを表示しなくなります。"
     },
-    "Farchievements.Settings.bannerAnimation" : {
+    "Farchievements.Settings.bannerAnimation": {
         "Text": "バナーアニメーション",
         "Hint": "バナーのアニメーションとサウンドタイプを選択します。"
     },
-    "Farchievements.Settings.achievementSound" : {
+    "Farchievements.Settings.achievementSound": {
         "Text": "アチーブメントサウンド",
         "Hint": "特定のアニメーション中に再生される短い音声。"
     },
-    "Farchievements.Settings.achievementSoundVolume" : {
+    "Farchievements.Settings.achievementSoundVolume": {
         "Text": "アチーブメントサウンドの音量",
         "Hint": "この音量でサウンドが再生されます。低めに設定することをお勧めします。"
     },
-    "Farchievements.Html.ScoreText": {
-        "Text": "スコア",
-        "Hint": "スコアの表示"
-    },
-    "Farchievements.Html.GlowText": {
-        "Text": "光彩",
-        "Hint": "光彩の設定"
-    },
-    "Farchievements.Html.LoadPerPage": {
-        "Text": "ページごとの読み込み数",
-        "Hint": "ページごとに読み込むアチーブメントの数"
-    },
-    "Farchievements.Html.AmountNeeded": {
-        "Text": "必要な量",
-        "Hint": "目標達成に必要な数値"
-    },
-    "Farchievements.Html.ValuetoRoll": {
-        "Text": "ロールする値",
-        "Hint": "サイコロを振るための値"
-    },
-    "Farchievements.Html.ProgressType": {
-        "Text": "進行タイプ",
-        "Hint": "アチーブメントの進行方法を設定"
-    },
-    "Farchievements.Html.DiceType": {
-        "Text": "サイコロの種類",
-        "Hint": "使用するサイコロの種類"
-    },
-    "Farchievements.Html.ChainLength": {
-        "Text": "チェインの長さ",
-        "Hint": "連続達成の長さ"
-    },
-    "Farchievements.Html.SanitySaver":{
+    "Farchievements.Html.ScoreText": "スコア",
+    "Farchievements.Html.GlowText": "光彩",
+    "Farchievements.Html.LoadPerPage": "ページごとの読み込み数",
+    "Farchievements.Html.AmountNeeded": "必要な量",
+    "Farchievements.Html.ValuetoRoll": "ロールする値",
+    "Farchievements.Html.ProgressType": "進行タイプ",
+    "Farchievements.Html.DiceType": "サイコロの種類",
+    "Farchievements.Html.ChainLength": "チェインの長さ",
+    "Farchievements.Html.SanitySaver": {
         "Title": "Farchievements | サニティセーバー",
         "Body1": "<p>新しい<b>",
         "Body2": "件</b>のアチーブメントがあります。アニメーションをスキップしますか、それともすべて見ますか？</p>",
         "ButtonSeeAll": "すべてのアニメーションを見る",
         "ButtonSkip": "スキップ"
+    },
+    "Farchievements.Settings.EnableSidebarButton": {
+        "Text": "右サイドバーのボタンを有効化する",
+        "Hint": "右サイドバーにFarchievementsのボタンを表示します。"
+    },
+    "Farchievements.Settings.achievementdataNEW": {
+        "Text": "新アチーブメントデータ (触るな！)",
+        "Hint": "新しいアチーブメントのデータはここに保存されています。 !!DONT TOUCH!!"
+    },
+    "Farchievements.Html.BannerStyle": "バナー",
+    "Farchievements.Html.BannerDefault": "標準（全体設定）",
+    "Farchievements.Html.CardStyle": "カードの種類",
+    "Farchievements.Html.CardStyleDefault": "標準",
+    "Farchievements.UI.SimulateBanner": "バナーを試す",
+    "Farchievements.UI.SimulateBannerTitle": "実績を右クリックすると、解除バナーが自分の画面で再生されます（GMのみ）。",
+    "Farchievements.UI.Style": "スタイル",
+    "Farchievements.UI.StyleTitle": "標準のバナーアニメーション。編集モードで実績ごとに指定した設定が優先されます。",
+    "Farchievements.UI.Columns": "列数",
+    "Farchievements.UI.ColumnsTitle": "エディターの1行あたりの実績数",
+    "Farchievements.UI.AddAchievement": "実績を追加",
+    "Farchievements.UI.Delete": "削除",
+    "Farchievements.UI.Page": "{page}ページ",
+    "Farchievements.UI.PageOf": "{page} / {total}ページ",
+    "Farchievements.UI.SearchPlaceholder": "実績を検索...",
+    "Farchievements.Sort.default": "標準",
+    "Farchievements.Sort.name": "名前",
+    "Farchievements.Sort.gained": "獲得日時",
+    "Farchievements.Sort.color": "色",
+    "Farchievements.Sort.points": "ポイント",
+    "Farchievements.BannerAnim.slidein.Name": "スライドダウン",
+    "Farchievements.BannerAnim.fadeOut.Name": "ソフトフェード",
+    "Farchievements.BannerAnim.xboxPop.Name": "コーナーポップ",
+    "Farchievements.BannerAnim.psTrophy.Name": "グラススライド",
+    "Farchievements.BannerAnim.darkSouls.Name": "不吉な出現",
+    "Farchievements.BannerAnim.cyberpunkGlitch.Name": "ネオングリッチ",
+    "Farchievements.BannerAnim.skyrimReveal.Name": "刻印の輝き",
+    "Farchievements.BannerAnim.slidein.Long": "スライドダウン — 下りて留まり、戻る（長い効果音）",
+    "Farchievements.BannerAnim.fadeOut.Long": "ソフトフェード — 穏やかに現れて消える（短い効果音）",
+    "Farchievements.BannerAnim.xboxPop.Long": "コーナーポップ — 右上のシンプルな通知（短い効果音）",
+    "Farchievements.BannerAnim.psTrophy.Long": "グラススライド — 上からガラス風にスライド（短い効果音）",
+    "Farchievements.BannerAnim.darkSouls.Long": "不吉な出現 — 中央でゆっくり劇的に（長い効果音）",
+    "Farchievements.BannerAnim.cyberpunkGlitch.Long": "ネオングリッチ — RGBのブレが定まる（長い効果音）",
+    "Farchievements.BannerAnim.skyrimReveal.Long": "刻印の輝き — 温かな光とともに拡大（長い効果音）",
+    "Farchievements.CardColor.gold": "ゴールド",
+    "Farchievements.CardColor.silver": "シルバー",
+    "Farchievements.CardColor.bronze": "ブロンズ",
+    "Farchievements.CardColor.green": "グリーン",
+    "Farchievements.CardColor.red": "レッド",
+    "Farchievements.CardColor.purple": "パープル",
+    "Farchievements.CardColor.holographic": "ホログラフィック",
+    "Farchievements.ProgressKind.standard": "標準",
+    "Farchievements.ProgressKind.count": "カウンター",
+    "Farchievements.ProgressKind.dice": "ダイス",
+    "Farchievements.ProgressKind.diceChain": "ダイスチェイン",
+    "Farchievements.Popup.Title": "実績解除！",
+    "Farchievements.Popup.Received": "獲得日",
+    "Farchievements.Popup.Close": "閉じる",
+    "Farchievements.Chat.Gained": "実績獲得：",
+    "Farchievements.Defaults.PreText": "実績獲得：",
+    "Farchievements.Defaults.UnknownName": "不明な実績",
+    "Farchievements.Settings.CardMode": {
+        "Text": "カードの演出",
+        "Hint": "実績カードがカーソルに合わせて3Dで傾き、ホロ光沢と明るさが変化します。無効にすると平面表示になります。"
+    },
+    "Farchievements.Settings.SimulateBanner": {
+        "Text": "バナーを試す（GM）",
+        "Hint": "実績を右クリックすると、プレイヤーに付与せずにバナーをプレビュー再生します。"
+    },
+    "Farchievements.Settings.currentPage": {
+        "Text": "現在のページ",
+        "Hint": "実績ウィンドウに表示中のページ。"
+    },
+    "Farchievements.Settings.lastSearchTerm": {
+        "Text": "直近の検索語",
+        "Hint": "直近の検索語を保持します。ウィンドウを開くとリセットされます。"
+    },
+    "Farchievements.Settings.lastSortType": {
+        "Text": "直近の並び順",
+        "Hint": "選択した並び順を保持します。"
     }
 }

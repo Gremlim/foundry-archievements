@@ -1,13 +1,19 @@
+// Text settings keep an English default; show it translated until the GM changes it.
+globalThis.farchievementsSettingText = function (key) {
+	const value = game.settings.get('farchievements', key);
+	const defaults = {
+		achpretext: ['Achievement Gained: ', 'Farchievements.Defaults.PreText'],
+		UnknownName: ['Unknown Achievement', 'Farchievements.Defaults.UnknownName']
+	};
+	const [original, i18nKey] = defaults[key] ?? [];
+	return value === original ? game.i18n.localize(i18nKey) : value;
+};
 Hooks.once('init', function() {
 	const debounceFn = globalThis.debounce ?? foundry?.utils?.debounce ?? ((fn) => fn);
 	const debouncedReload = debounceFn(() => window.location.reload(), 100);
-	const localizeOr = (key, fallback) => {
-		const value = game.i18n.localize(key);
-		return value === key ? fallback : value;
-	};
 	game.settings.register('farchievements', 'EnableAchievementPopup', {
-        name: game.i18n.localize('Farchievements.Settings.EnableAchievementPopup.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.EnableAchievementPopup.Hint'),
+        name: 'Farchievements.Settings.EnableAchievementPopup.Text',
+        hint: 'Farchievements.Settings.EnableAchievementPopup.Hint',
         scope: 'world',
         config: true,
         default: true,
@@ -15,24 +21,24 @@ Hooks.once('init', function() {
     });
     // New setting: Disable achievement banner
     game.settings.register('farchievements', 'DisableAchievementBanner', {
-        name: game.i18n.localize('Farchievements.Settings.DisableAchievementBanner.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.DisableAchievementBanner.Hint'),
+        name: 'Farchievements.Settings.DisableAchievementBanner.Text',
+        hint: 'Farchievements.Settings.DisableAchievementBanner.Hint',
         scope: 'world',
         config: true,
         default: false,
         type: Boolean,
     });
 	game.settings.register('farchievements', 'showAchOnStartup', {
-        name: game.i18n.localize('Farchievements.Settings.showAchOnStartup.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.showAchOnStartup.Hint'),
+        name: 'Farchievements.Settings.showAchOnStartup.Text',
+        hint: 'Farchievements.Settings.showAchOnStartup.Hint',
         scope: 'client',
         config: true,
         default: false,
         type: Boolean,
     });
 	game.settings.register('farchievements', 'EnableSidebarButton', {
-        name: localizeOr('Farchievements.Settings.EnableSidebarButton.Text', 'Enable Right Sidebar Button'),
-        hint: localizeOr('Farchievements.Settings.EnableSidebarButton.Hint', 'Shows the Farchievements button in the right sidebar.'),
+        name: 'Farchievements.Settings.EnableSidebarButton.Text',
+        hint: 'Farchievements.Settings.EnableSidebarButton.Hint',
         scope: 'world',
         config: true,
         default: true,
@@ -40,8 +46,8 @@ Hooks.once('init', function() {
 		onChange: debouncedReload,
 	});
 	game.settings.register('farchievements', 'EnableScoreboard', {
-        name: game.i18n.localize('Farchievements.Settings.EnableScoreboard.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.EnableScoreboard.Hint'),
+        name: 'Farchievements.Settings.EnableScoreboard.Text',
+        hint: 'Farchievements.Settings.EnableScoreboard.Hint',
         scope: 'world',
         config: true,
         default: true,
@@ -49,64 +55,64 @@ Hooks.once('init', function() {
 	});
 	if (game.modules.get('confetti')?.active === true)
 	game.settings.register('farchievements', 'EnableConfettiSupport', {
-        name: game.i18n.localize('Farchievements.Settings.EnableConfettiSupport.Text'),
-		hint: game.i18n.localize('Farchievements.Settings.EnableConfettiSupport.Hint'),
+        name: 'Farchievements.Settings.EnableConfettiSupport.Text',
+		hint: 'Farchievements.Settings.EnableConfettiSupport.Hint',
         scope: 'world',
         config: true,
         default: true,
         type: Boolean,
     });
 	game.settings.register('farchievements', 'EnableContextButton', {
-        name: game.i18n.localize('Farchievements.Settings.EnableContextButton.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.EnableContextButton.Hint'),
+        name: 'Farchievements.Settings.EnableContextButton.Text',
+        hint: 'Farchievements.Settings.EnableContextButton.Hint',
         scope: 'world',
         config: true,
         default: true,
         type: Boolean,
     });
 	game.settings.register('farchievements', 'OmniView', {
-        name: game.i18n.localize('Farchievements.Settings.OmniView.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.OmniView.Hint'),
+        name: 'Farchievements.Settings.OmniView.Text',
+        hint: 'Farchievements.Settings.OmniView.Hint',
         scope: 'client',
         config: false,
 		default: false,
 		type: Boolean,
     });
 	game.settings.register('farchievements', 'ListView', {
-        name: game.i18n.localize('Farchievements.Settings.ListView.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.ListView.Hint'),
+        name: 'Farchievements.Settings.ListView.Text',
+        hint: 'Farchievements.Settings.ListView.Hint',
         scope: 'world',
         config: true,
 		default: false,
 		type: Boolean,
     });
 	game.settings.register('farchievements', 'CardMode', {
-        name: 'Fancy Card Mode',
-        hint: 'When enabled, achievement tiles react to your cursor with a Steam-style 3D tilt, a holo shine sweep, and dynamic brightness. Disable for a calmer flat-card experience.',
+        name: 'Farchievements.Settings.CardMode.Text',
+        hint: 'Farchievements.Settings.CardMode.Hint',
         scope: 'client',
         config: true,
 		default: true,
 		type: Boolean,
     });
 	game.settings.register('farchievements', 'SimulateBanner', {
-        name: 'Simulate Banner (GM)',
-        hint: 'When enabled, right-clicking an achievement plays the unlock banner animation on your screen for preview — without granting it to a player.',
+        name: 'Farchievements.Settings.SimulateBanner.Text',
+        hint: 'Farchievements.Settings.SimulateBanner.Hint',
         scope: 'client',
         config: true,
 		default: false,
 		type: Boolean,
     });
 	game.settings.register('farchievements', 'chatMessage', {
-        name: game.i18n.localize('Farchievements.Settings.ChatMessage.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.ChatMessage.Hint'),
+        name: 'Farchievements.Settings.ChatMessage.Text',
+        hint: 'Farchievements.Settings.ChatMessage.Hint',
         scope: 'world',
         config: true,
 		default: true,
 		type: Boolean,
     });
 	game.settings.register('farchievements', 'loadPerPage', {
-        name: game.i18n.localize('Farchievements.Settings.loadPerPage.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.loadPerPage.Hint'),
+        name: 'Farchievements.Settings.loadPerPage.Text',
+        hint: 'Farchievements.Settings.loadPerPage.Hint',
         scope: 'client',
         config: true,
 		default: 50,
@@ -118,16 +124,16 @@ Hooks.once('init', function() {
 		}
     });
 	game.settings.register('farchievements', 'currentPage', {
-        name: game.i18n.localize('Farchievements.Settings.currentPage.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.currentPage.Hint'),
+        name: 'Farchievements.Settings.currentPage.Text',
+        hint: 'Farchievements.Settings.currentPage.Hint',
         scope: 'client',
         config: false,
 		default: 1,
 		type: Number,
     });
 	game.settings.register('farchievements', 'GameSettingsButton', {
-        name: game.i18n.localize('Farchievements.Settings.GameSettingsButton.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.GameSettingsButton.Hint'),
+        name: 'Farchievements.Settings.GameSettingsButton.Text',
+        hint: 'Farchievements.Settings.GameSettingsButton.Hint',
         scope: 'world',
         config: true,
         default: true,
@@ -135,88 +141,88 @@ Hooks.once('init', function() {
 		onChange: debouncedReload,
     });
 	game.settings.register('farchievements', 'AchievementWindowTitle', {
-        name: game.i18n.localize('Farchievements.Settings.AchievementWindowTitle.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.AchievementWindowTitle.Hint'),
+        name: 'Farchievements.Settings.AchievementWindowTitle.Text',
+        hint: 'Farchievements.Settings.AchievementWindowTitle.Hint',
         scope: 'world',
         config: true,
         default: 'Your Achievements',
         type: String,
     });
 	game.settings.register('farchievements', 'PlayerBackColor', {
-        name: game.i18n.localize('Farchievements.Settings.PlayerBackColor.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.PlayerBackColor.Hint'),
+        name: 'Farchievements.Settings.PlayerBackColor.Text',
+        hint: 'Farchievements.Settings.PlayerBackColor.Hint',
         scope: 'world',
         config: true,
         default: true,
         type: Boolean,
     });
 	game.settings.register('farchievements', 'HideUnknown', {
-        name: game.i18n.localize('Farchievements.Settings.HideUnknown.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.HideUnknown.Hint'),
+        name: 'Farchievements.Settings.HideUnknown.Text',
+        hint: 'Farchievements.Settings.HideUnknown.Hint',
         scope: 'world',
         config: true,
         default: false,
         type: Boolean,
     });
 	game.settings.register('farchievements', 'UnknownName', {
-        name: game.i18n.localize('Farchievements.Settings.UnknownName.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.UnknownName.Hint'),
+        name: 'Farchievements.Settings.UnknownName.Text',
+        hint: 'Farchievements.Settings.UnknownName.Hint',
         scope: 'world',
         config: true,
         default: 'Unknown Achievement',
         type: String,
     });
 	game.settings.register('farchievements', 'AlwaysShowName', {
-        name: game.i18n.localize('Farchievements.Settings.AlwaysShowName.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.AlwaysShowName.Hint'),
+        name: 'Farchievements.Settings.AlwaysShowName.Text',
+        hint: 'Farchievements.Settings.AlwaysShowName.Hint',
         scope: 'world',
         config: true,
         default: false,
         type: Boolean,
     });
 	game.settings.register('farchievements', 'UnknownDes', {
-        name: game.i18n.localize('Farchievements.Settings.UnknownDes.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.UnknownDes.Hint'),
+        name: 'Farchievements.Settings.UnknownDes.Text',
+        hint: 'Farchievements.Settings.UnknownDes.Hint',
         scope: 'world',
         config: true,
         default: "",
         type: String,
     });
 	game.settings.register('farchievements', 'AlwaysShowDes', {
-        name: game.i18n.localize('Farchievements.Settings.AlwaysShowDes.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.AlwaysShowDes.Hint'),
+        name: 'Farchievements.Settings.AlwaysShowDes.Text',
+        hint: 'Farchievements.Settings.AlwaysShowDes.Hint',
         scope: 'world',
         config: true,
         default: false,
         type: Boolean,
     });
 	game.settings.register('farchievements', 'ShowSecretAsUnknown', {
-        name: game.i18n.localize('Farchievements.Settings.ShowSecretAsUnknown.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.ShowSecretAsUnknown.Hint'),
+        name: 'Farchievements.Settings.ShowSecretAsUnknown.Text',
+        hint: 'Farchievements.Settings.ShowSecretAsUnknown.Hint',
         scope: 'world',
         config: true,
         default: false,
         type: Boolean,
     });
 	game.settings.register('farchievements', 'DescriptionOnHover', {
-        name: game.i18n.localize('Farchievements.Settings.DescriptionOnHover.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.DescriptionOnHover.Hint'),
+        name: 'Farchievements.Settings.DescriptionOnHover.Text',
+        hint: 'Farchievements.Settings.DescriptionOnHover.Hint',
         scope: 'world',
         config: true,
         default: true,
         type: Boolean,
     });
 	game.settings.register('farchievements', 'achamount', {
-        name: game.i18n.localize('Farchievements.Settings.achamount.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.achamount.Hint'),
+        name: 'Farchievements.Settings.achamount.Text',
+        hint: 'Farchievements.Settings.achamount.Hint',
         scope: 'world',
         config: false,
         default: "3",
         type: String,
     });
 	game.settings.register('farchievements', 'standarticon', {
-        name: game.i18n.localize('Farchievements.Settings.standarticon.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.standarticon.Hint'),
+        name: 'Farchievements.Settings.standarticon.Text',
+        hint: 'Farchievements.Settings.standarticon.Hint',
         scope: 'world',
         config: true,
         default: "modules/farchievements/standardIcon.PNG",
@@ -224,8 +230,8 @@ Hooks.once('init', function() {
 		filePicker: 'image',
     });	
 	game.settings.register('farchievements', 'standardBackground', {
-        name: game.i18n.localize('Farchievements.Settings.standardBackground.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.standardBackground.Hint'),
+        name: 'Farchievements.Settings.standardBackground.Text',
+        hint: 'Farchievements.Settings.standardBackground.Hint',
         scope: 'world',
         config: true,
         default: "modules/farchievements/farchievementslogo.png",
@@ -233,8 +239,8 @@ Hooks.once('init', function() {
 		filePicker: 'image',
     });
 	game.settings.register('farchievements', 'bannerBackground', {
-        name: game.i18n.localize('Farchievements.Settings.bannerBackground.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.bannerBackground.Hint'),
+        name: 'Farchievements.Settings.bannerBackground.Text',
+        hint: 'Farchievements.Settings.bannerBackground.Hint',
         scope: 'world',
         config: true,
         default: "modules/farchievements/achievementbanner.jpg",
@@ -242,25 +248,25 @@ Hooks.once('init', function() {
 		filePicker: 'image',
     });
 	game.settings.register('farchievements', 'bannerAnimation', {
-        name: game.i18n.localize('Farchievements.Settings.bannerAnimation.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.bannerAnimation.Hint'),
+        name: 'Farchievements.Settings.bannerAnimation.Text',
+        hint: 'Farchievements.Settings.bannerAnimation.Hint',
         scope: 'world',
         config: true,
         default: "slidein",
         type: String,
 		choices: {
-			"slidein": "Drop & Hold — slides down, lingers, retracts (stinger SFX)",
-			"fadeOut": "Soft Fade — gentle fade in and out (sound SFX)",
-			"xboxPop": "Corner Snap — simple top-right achievement box (sound SFX)",
-			"psTrophy": "Glass Slide — sleek glassy slide from the top (sound SFX)",
-			"darkSouls": "Ominous Reveal — centered, dramatic, slow swell (stinger SFX)",
-			"cyberpunkGlitch": "Neon Glitch — RGB-split jitter that locks in (stinger SFX)",
-			"skyrimReveal": "Carved Bloom — scale-up with a warm glow (stinger SFX)",
+			"slidein": "Farchievements.BannerAnim.slidein.Long",
+			"fadeOut": "Farchievements.BannerAnim.fadeOut.Long",
+			"xboxPop": "Farchievements.BannerAnim.xboxPop.Long",
+			"psTrophy": "Farchievements.BannerAnim.psTrophy.Long",
+			"darkSouls": "Farchievements.BannerAnim.darkSouls.Long",
+			"cyberpunkGlitch": "Farchievements.BannerAnim.cyberpunkGlitch.Long",
+			"skyrimReveal": "Farchievements.BannerAnim.skyrimReveal.Long",
 		},
     });
 	game.settings.register('farchievements', 'achievementStinger', {
-        name: game.i18n.localize('Farchievements.Settings.achievementStinger.Text'),
-		hint: game.i18n.localize('Farchievements.Settings.achievementStinger.Hint'),
+        name: 'Farchievements.Settings.achievementStinger.Text',
+		hint: 'Farchievements.Settings.achievementStinger.Hint',
         scope: 'world',
         config: true,
         default: "modules/farchievements/standardStinger_by_JFarenheit.mp3",
@@ -268,8 +274,8 @@ Hooks.once('init', function() {
 		filePicker: 'audio',
 	});
 	game.settings.register('farchievements', 'achievementSound', {
-        name: game.i18n.localize('Farchievements.Settings.achievementSound.Text'),
-		hint: game.i18n.localize('Farchievements.Settings.achievementSound.Hint'),
+        name: 'Farchievements.Settings.achievementSound.Text',
+		hint: 'Farchievements.Settings.achievementSound.Hint',
         scope: 'world',
         config: true,
         default: "modules/farchievements/mixkit-tile-game-reveal-960.mp3",
@@ -277,8 +283,8 @@ Hooks.once('init', function() {
 		filePicker: 'audio',
 	});
 	game.settings.register('farchievements', 'achievementStingerVolume', {
-        name: game.i18n.localize('Farchievements.Settings.achievementStingerVolume.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.achievementStingerVolume.Hint'),
+        name: 'Farchievements.Settings.achievementStingerVolume.Text',
+        hint: 'Farchievements.Settings.achievementStingerVolume.Hint',
         scope: 'world',
         config: true,
         default: 0.1,
@@ -290,8 +296,8 @@ Hooks.once('init', function() {
 		}
     });
 	game.settings.register('farchievements', 'achievementSoundVolume', {
-        name: game.i18n.localize('Farchievements.Settings.achievementSoundVolume.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.achievementSoundVolume.Hint'),
+        name: 'Farchievements.Settings.achievementSoundVolume.Text',
+        hint: 'Farchievements.Settings.achievementSoundVolume.Hint',
         scope: 'world',
         config: true,
         default: 0.1,
@@ -303,24 +309,24 @@ Hooks.once('init', function() {
 		}
     });
 	game.settings.register('farchievements', 'achpretext', {
-        name: game.i18n.localize('Farchievements.Settings.achpretext.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.achpretext.Hint'),
+        name: 'Farchievements.Settings.achpretext.Text',
+        hint: 'Farchievements.Settings.achpretext.Hint',
         scope: 'world',
         config: true,
         default: "Achievement Gained: ",
         type: String,
     });
 	game.settings.register('farchievements', 'greyscale', {
-        name: game.i18n.localize('Farchievements.Settings.greyscale.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.greyscale.Hint'),
+        name: 'Farchievements.Settings.greyscale.Text',
+        hint: 'Farchievements.Settings.greyscale.Hint',
         scope: 'world',
         config: true,
         default: false,
         type: Boolean,
     });
 	game.settings.register('farchievements', 'mystery', {
-        name: game.i18n.localize('Farchievements.Settings.mystery.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.mystery.Hint'),
+        name: 'Farchievements.Settings.mystery.Text',
+        hint: 'Farchievements.Settings.mystery.Hint',
         scope: 'world',
         config: true,
         default: "modules/farchievements/mystery.jpg",
@@ -328,24 +334,24 @@ Hooks.once('init', function() {
 		filePicker: 'image',
     });
 	game.settings.register('farchievements', 'achievementdata', {
-        name: game.i18n.localize('Farchievements.Settings.AchievementData.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.AchievementData.Hint'),
+        name: 'Farchievements.Settings.AchievementData.Text',
+        hint: 'Farchievements.Settings.AchievementData.Hint',
         scope: 'world',
 		config: false,
 		default: "1:::Mounted////icons/sundries/misc/horseshoe-iron.webp////Acquire a mount.;;;2:::Translator////icons/sundries/scrolls/scroll-bound-blue-white.webp////Act as the party translator.;;;3:::Argumenter////icons/commodities/bones/beak-orange-green.webp////Argue with the DM over a dice roll.;;;4:::Bitte, Bitte Papa////icons/sundries/lights/candle-pillar-lit-yellow.webp////Ask a deity for a favor.;;;5:::Hardmode////icons/skills/wounds/injury-eyes-blood-red-pink.webp////Be deaf and blind simultaneously.;;;6:::You have no power here////icons/skills/wounds/injury-eyes-blood-red-pink.webp////Be ignored by the DM when citing rules.;;;7:::Special////icons/magic/unholy/silhouette-light-fire-blue.webp////Be the only person to roll 20 at a session;;;8:::Actor////icons/environment/people/spearfighter.webp////Beat a performance check while in disguise;;;9:::Deiety////icons/magic/holy/barrier-shield-winged-blue.webp////Become deified.;;;10:::Brute////icons/magic/earth/barrier-stone-brown-green.webp////Burst through a wall.;;;11:::Ouch////icons/skills/wounds/bone-broken-marrow-red.webp////Reach 0 HP twice in 1 encounter.;;;12:::Amazing Roleplayer////icons/skills/social/diplomacy-peace-alliance.webp////Roleplay your character exceptionally.;;;13:::(Un)advantage////icons/magic/control/voodoo-doll-pain-damage-purple.webp////Roll 2 1’s on an advantaged roll.;;;14:::Lucky////icons/magic/light/projectile-flare-blue.webp////Roll 2 20’s in a row.;;;15:::Never tell me the odds////icons/magic/control/buff-luck-fortune-clover-green.webp////Roll 2 20’s on a disadvantaged roll.;;;16:::Strongest in the Land////icons/skills/melee/unarmed-punch-fist.webp////Have a strength score over 20.;;;17:::Fastest in the Land////icons/magic/lightning/bolt-strike-cloud-gray.webp////Have a dexterity score over 20.;;;18:::Toughest in the Land////icons/magic/earth/strike-fist-stone-light.webp////Have a constitution score over 20.;;;19:::Smartest in the Land////icons/magic/control/silhouette-hold-beam-blue.webp////Have a intelligence score over 20.;;;20:::Wisest in the Land////icons/magic/nature/tree-elm-roots-brown.webp////Have a wisdom score over 20.;;;21:::The most Charming in the Land////icons/magic/unholy/strike-body-explode-disintegrate.webp////Have a charisma score over 20.;;;22:::I have nothing left to lose...////icons/magic/death/undead-skeleton-deformed-red.webp////...so the only path to choose is twisted. Be the sole survivor of a TPK;;;23:::Necromancer////icons/commodities/bones/bones-dragon-grey.webp////Raise the dead.;;;24:::Lorax////https://c.tenor.com/BzpCcZbxOAIAAAAd/lorax-the-lorax.gif////Speak for the trees;;;",
         type: String,
     });
 	game.settings.register('farchievements', 'achievementdataNEW', {
-        name: game.i18n.localize('Farchievements.Settings.achievementdataNEW.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.achievementdataNEW.Hint'),
+        name: 'Farchievements.Settings.achievementdataNEW.Text',
+        hint: 'Farchievements.Settings.achievementdataNEW.Hint',
         scope: 'world',
 		config: true,
 		default: '',
         type: String,
     });
 	game.settings.register('farchievements', 'clientdataSYNC', {
-        name: game.i18n.localize('Farchievements.Settings.ClientDataList.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.ClientDataList.Hint'),
+        name: 'Farchievements.Settings.ClientDataList.Text',
+        hint: 'Farchievements.Settings.ClientDataList.Hint',
         scope: 'world',
 		config: false,
         default: "",
@@ -358,16 +364,16 @@ Hooks.once('init', function() {
         type: String,
     });
 	game.settings.register('farchievements', 'clientdata', {
-        name: game.i18n.localize('Farchievements.Settings.ClientData.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.ClientData.Hint'),
+        name: 'Farchievements.Settings.ClientData.Text',
+        hint: 'Farchievements.Settings.ClientData.Hint',
         scope: 'client',
         config: false,
         default: "",
         type: String,
     });
 	game.settings.register('farchievements', 'loadSettingsForPlayer', {
-        name: game.i18n.localize('Farchievements.Settings.loadSettingsForPlayer.Text'),
-        hint: game.i18n.localize('Farchievements.Settings.loadSettingsForPlayer.Hint'),
+        name: 'Farchievements.Settings.loadSettingsForPlayer.Text',
+        hint: 'Farchievements.Settings.loadSettingsForPlayer.Hint',
         scope: 'client',
         config: false,
         default: "",
@@ -375,7 +381,7 @@ Hooks.once('init', function() {
     });
 	game.settings.register('farchievements', 'lastSearchTerm', {
 		name: 'Farchievements.Settings.lastSearchTerm.Text',
-		hint: 'this will hold the last searched term for the search functionality, this will reset when the screen is opened',
+		hint: 'Farchievements.Settings.lastSearchTerm.Hint',
 		scope: 'client',
 		config: false,
 		default: "",
@@ -384,7 +390,7 @@ Hooks.once('init', function() {
 	
 	game.settings.register('farchievements', 'lastSortType', {
 		name: 'Farchievements.Settings.lastSortType.Text',
-		hint: 'this will hold the sort type for the sort functionality',
+		hint: 'Farchievements.Settings.lastSortType.Hint',
 		scope: 'client',
 		config: false,
 		default: "nameAsc",
@@ -506,7 +512,7 @@ class Achievements {
 			game.settings.registerMenu('farchievements', 'openAchievements', {
 				name: game.i18n.localize('Farchievements.Achievements'),
 				label: game.i18n.localize('Farchievements.Achievements'),
-				hint: game.i18n.localize('Farchievements.Settings.GameSettingsButton.Hint'),
+				hint: 'Farchievements.Settings.GameSettingsButton.Hint',
 				icon: 'fas fa-medal',
 				type: FarchievementsSettingsMenu,
 				restricted: false,
@@ -715,7 +721,7 @@ class AchievementsScreen extends window.FarchievementsApplication {
 			return this.render({ force: true });
 		} catch (error) {
 			console.error("Farchievements | Failed to open achievements window", error);
-			ui.notifications.error("Farchievements | Failed to open achievements window. Check the console for details.");
+			ui.notifications.error('Farchievements | ' + game.i18n.localize('Farchievements.Notification.OpenFailed'));
 		}
 	}
 }
@@ -848,7 +854,7 @@ class AchievementSync{
 	
 			const times = Achievement.countFor(AchievementToGain, game.userId);
 			const suffix = times > 1 ? ` ×${times}` : "";
-			achievementBanner.querySelector(".AchievementText").innerHTML = `<label class="AchievementTextLabel">${game.settings.get("farchievements", "achpretext")}</label>` + name + suffix;
+			achievementBanner.querySelector(".AchievementText").innerHTML = `<label class="AchievementTextLabel">${farchievementsSettingText("achpretext")}</label>` + name + suffix;
 			achievementBanner.querySelector("#AchievementIMG").src = icon;
 	
 			if (AchievementToGain.glowing)
@@ -1168,7 +1174,7 @@ if(message.content.includes("Farchievements-SyncRequest")){
 		blind: false,
 		whisper : game.users.filter(u => u.isGM).map(u => u.id)
 	});
-	ui.notifications.notify('Achievements Synced');
+	ui.notifications.notify(game.i18n.localize('Farchievements.AchievementsSynced'));
 	AchievementSync.SyncAchievements();
 }});
 window.farchievements_DEBUG_Reset_EVERYTHING = async function resetSettings(){
@@ -1204,11 +1210,11 @@ window.Farchievements = class Farchievement{
 		PlayerID = game.users.getName(PlayerName).id;
 
 		if(PlayerID == null){
-			ui.notifications.warn("Farchievements | Is the player name right?")
+			ui.notifications.warn('Farchievements | ' + game.i18n.localize('Farchievements.Notification.CheckPlayer'))
 			return;
 		}
 		if(AchievementID == null){
-			ui.notifications.warn("Farchievements | Is the achievement name right?")
+			ui.notifications.warn('Farchievements | ' + game.i18n.localize('Farchievements.Notification.CheckAchievement'))
 			return;
 		}
 		addAchievementFromCommand(AchievementID, PlayerID);
@@ -1221,12 +1227,12 @@ window.Farchievements = class Farchievement{
 		let PlayerID = game.users.getName(PlayerName).id; // Get the player ID
 	
 		if (PlayerID == null) {
-			ui.notifications.warn("Farchievements | Is the player name correct?");
+			ui.notifications.warn('Farchievements | ' + game.i18n.localize('Farchievements.Notification.CheckPlayer'));
 			return;
 		}
 	
 		if (AchievementToRemove == null) {
-			ui.notifications.warn("Farchievements | Is the achievement name correct?");
+			ui.notifications.warn('Farchievements | ' + game.i18n.localize('Farchievements.Notification.CheckAchievement'));
 			return;
 		}
 	
@@ -1236,10 +1242,10 @@ window.Farchievements = class Farchievement{
 		// Save the updated achievement list back to the settings
 		game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(achievementList));
 	
-		ui.notifications.notify(`Achievement "${AchievementName}" removed from player "${PlayerName}".`);
+		ui.notifications.notify(game.i18n.format('Farchievements.Notification.Removed', { achievement: AchievementName, player: PlayerName }));
 	}	
 	static async MigrateAchievements(){
-		await ui.notifications.notify("Farchievements | Beginning migration of old data...");
+		await ui.notifications.notify('Farchievements | ' + game.i18n.localize('Farchievements.Notification.MigrationStart'));
 		await game.settings.set('farchievements', 'currentPage', 1);
 		let oldData = game.settings.get('farchievements', 'achievementdata');
 		let oldDataArr = oldData.split(";;;");
@@ -1274,7 +1280,7 @@ window.Farchievements = class Farchievement{
 		let data = JSON.stringify(AchievementList);
 		//let TestData = JSON.parse(data);
 		game.settings.set('farchievements', 'achievementdataNEW', data);
-		await ui.notifications.notify("Farchievements | Migration Finished");
+		await ui.notifications.notify('Farchievements | ' + game.i18n.localize('Farchievements.Notification.MigrationDone'));
 
 	}
 	static async debugAchievements(){
@@ -1300,26 +1306,26 @@ window.Farchievements.DisplayAchievementPopup = function (achievementName, playe
     let achievement = achievementList.find(ach => ach.name === achievementName);
     
     if (!achievement) {
-        ui.notifications.warn(`Farchievements | Achievement '${achievementName}' not found.`);
+        ui.notifications.warn('Farchievements | ' + game.i18n.format('Farchievements.Notification.NotFound', { name: achievementName }));
         return;
     }
 
     // If a playerId is provided, check if they are in the achievement's players list
     let player = playerId ? game.users.get(playerId) : game.user;
     if (!player) {
-        ui.notifications.warn(`Farchievements | Player with ID '${playerId}' not found.`);
+        ui.notifications.warn('Farchievements | ' + game.i18n.format('Farchievements.Notification.PlayerNotFound', { id: playerId }));
         return;
     }
 
     // Players may only open achievements they own; the GM may open any.
     if (!game.user.isGM && !achievement.players?.includes(game.user.id)) {
-        ui.notifications.warn(`Farchievements | Player '${player.name}' does not have this achievement.`);
+        ui.notifications.warn('Farchievements | ' + game.i18n.format('Farchievements.Notification.DoesNotHave', { player: player.name }));
         return;
     }
 
     let receivedDate = achievement.playerDates?.[player.id] ? new Date(achievement.playerDates[player.id]) : null;
     let formattedDate = receivedDate
-        ? receivedDate.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })
+        ? receivedDate.toLocaleString(game.i18n.lang, { dateStyle: 'medium', timeStyle: 'short' })
         : null;
 
     let popupContent = `
@@ -1368,18 +1374,18 @@ window.Farchievements.DisplayAchievementPopup = function (achievementName, playe
                 color: white;
                 font-size: 0.9em;
                 position: relative;
-            "><b>Received:</b> ${formattedDate}</p>` : ""}
+            "><b>${game.i18n.localize('Farchievements.Popup.Received')}:</b> ${formattedDate}</p>` : ""}
         </div>
     `;
 
 	const DialogClass = Achievements.getDialogClass();
 	if (!DialogClass) return;
     new DialogClass({
-        title: "Achievement Unlocked!",
+        title: game.i18n.localize('Farchievements.Popup.Title'),
         content: popupContent,
         buttons: {
             close: {
-                label: "Close",
+                label: game.i18n.localize('Farchievements.Popup.Close'),
                 callback: () => {}
             }
         }
@@ -1411,7 +1417,7 @@ async function addAchievementFromCommand(achievementID, PID) {
 				if (document.getElementById('AchPlayerNav').className == "AchPlayerNav") //CHECK FOR EDITING WITHIN NORMAL WINDOW
 				{
 					await game.settings.set('farchievements', 'loadSettingsForPlayer', PID);
-					$('#achsyncnormalmode').append('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="Click to push changes right now"></i>');
+					$('#achsyncnormalmode').append('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="' + game.i18n.localize('Farchievements.Html.PushChangesNow') + '"></i>');
 					loadAchievements();
 				}
 				else
@@ -1420,11 +1426,11 @@ async function addAchievementFromCommand(achievementID, PID) {
 			}
 
 			if (dataArray[dataPlayerID].split(":")[1].includes(',' + "" + achievementID + ',')) { //DETECT EXISTING ACHIEVEMENT, SKIP REST
-				ui.notifications.notify("Farchievements | This player already has the achievement");
+				ui.notifications.notify('Farchievements | ' + game.i18n.localize('Farchievements.Notification.AlreadyHas'));
 				return;
 			}
 			else if (dataArray[dataPlayerID].split(":")[1].split(",")[0] == "" + achievementID) { //FIRST ACHIEVEMENT IN DATA? => CHECK AGAIN SPECIAL FORMATTING
-				ui.notifications.notify("Farchievements | This player already has the achievement");
+				ui.notifications.notify('Farchievements | ' + game.i18n.localize('Farchievements.Notification.AlreadyHas'));
 				return;
 			}
 			else if (dataArray[dataPlayerID].split(":")[1].split(",")[dataArray[dataPlayerID].split(":")[1].split(",")[0].length + 1] == "" + achievementID) { //LAST ACHIEVEMENT IN DATA? => SPECIAL FORMATTING
@@ -1457,7 +1463,7 @@ async function addAchievementFromCommand(achievementID, PID) {
 			if (document.getElementById('AchPlayerNav').className == "AchPlayerNav") //CHECK FOR EDITING WITHIN NORMAL WINDOW
 			{
 				await game.settings.set('farchievements', 'loadSettingsForPlayer', PID);
-				$('#achsyncnormalmode').append('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="Click to push changes right now"></i>');
+				$('#achsyncnormalmode').append('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="' + game.i18n.localize('Farchievements.Html.PushChangesNow') + '"></i>');
 				window.loadAchievements();
 			}
 			else
@@ -1487,7 +1493,7 @@ async function removeAchievementFromCommand(achievementID, PID) {
 				if (document.getElementById('AchPlayerNav').className == "AchPlayerNav") //CHECK FOR EDITING WITHIN NORMAL WINDOW
 				{
 					await game.settings.set('farchievements', 'loadSettingsForPlayer', PID);
-					$('#achsyncnormalmode').append('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="Click to push changes right now"></i>');
+					$('#achsyncnormalmode').append('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="' + game.i18n.localize('Farchievements.Html.PushChangesNow') + '"></i>');
 					loadAchievements();
 				}
 				else
@@ -1533,7 +1539,7 @@ async function removeAchievementFromCommand(achievementID, PID) {
 			if (document.getElementById('AchPlayerNav').className == "AchPlayerNav") //CHECK FOR EDITING WITHIN NORMAL WINDOW
 			{
 				await game.settings.set('farchievements', 'loadSettingsForPlayer', PID);
-				$('#achsyncnormalmode').append('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="Click to push changes right now"></i>');
+				$('#achsyncnormalmode').append('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="' + game.i18n.localize('Farchievements.Html.PushChangesNow') + '"></i>');
 				window.loadAchievements();
 			}
 			else
@@ -1548,7 +1554,7 @@ async function displayMyNewAchievementInChat(newAchievements){
 			let achievementData = AchievementList.find(x=>x.name == newAchievements);
 			const times = Achievement.countFor(achievementData, game.userId);
 			const suffix = times > 1 ? ` ×${times}` : "";
-			let displayContent = '<p class="achGainedChatText">Achievement Gained:</p>'+ '<div class="AchievementChatDisplay"><img class="chatAchImg" src="'+achievementData.image+'"></img><b class="achNameChatP">'+newAchievements+suffix+'<b/> </div>';
+			let displayContent = '<p class="achGainedChatText">'+game.i18n.localize('Farchievements.Chat.Gained')+'</p>'+ '<div class="AchievementChatDisplay"><img class="chatAchImg" src="'+achievementData.image+'"></img><b class="achNameChatP">'+newAchievements+suffix+'<b/> </div>';
 
 			ChatMessage.create({
 				content: displayContent,
@@ -1561,7 +1567,7 @@ async function displayMyNewAchievementInChat(newAchievements){
     newAchievements.forEach(achievement => {
         if (achievement === "" || achievement === " ") return; // Skip empty or space strings
 		let achievementData = AchievementList.find(x=>x.name == achievement);
-		let displayContent = '<p class="achGainedChatText">Achievement Gained:</p>'+ '<div class="AchievementChatDisplay"><img class="chatAchImg" src="'+achievementData.image+'"></img><b class="achNameChatP">'+achievement+'<b/> </div>';
+		let displayContent = '<p class="achGainedChatText">'+game.i18n.localize('Farchievements.Chat.Gained')+'</p>'+ '<div class="AchievementChatDisplay"><img class="chatAchImg" src="'+achievementData.image+'"></img><b class="achNameChatP">'+achievement+'<b/> </div>';
 
         ChatMessage.create({
             content: displayContent,

@@ -1,0 +1,304 @@
+{
+    "Farchievements.Settings.EnableAchievementPopup": {
+        "Text": "Activar ventanas emergentes de logros",
+        "Hint": "Los jugadores reciben una ventana emergente al desbloquear un logro."
+    },
+    "Farchievements.Settings.DisableAchievementBanner": {
+        "Text": "Desactivar el banner de logro",
+        "Hint": "Desactiva la animación del banner de logro."
+    },
+    "Farchievements.Settings.EnableSidebarButton": {
+        "Text": "Botón en la barra lateral derecha",
+        "Hint": "Muestra el botón de Farchievements en la barra lateral derecha."
+    },
+    "Farchievements.Settings.EnableAchievementMessage": {
+        "Text": "Activar mensaje en el chat",
+        "Hint": "Publica un mensaje cuando un jugador consigue un logro."
+    },
+    "Farchievements.Settings.EnableScoreboard": {
+        "Text": "Activar marcador",
+        "Hint": "Muestra el marcador a los jugadores."
+    },
+    "Farchievements.Settings.EnableConfettiSupport": {
+        "Text": "Activar confeti",
+        "Hint": "Activa la compatibilidad con el módulo Confetti."
+    },
+    "Farchievements.Settings.EnableContextButton": {
+        "Text": "Botón en el menú de la lista de jugadores",
+        "Hint": "Permite abrir los logros de un jugador desde el menú contextual de la lista de jugadores."
+    },
+    "Farchievements.Settings.OmniView": {
+        "Text": "Vista total",
+        "Hint": "Muestra todos los logros."
+    },
+    "Farchievements.Settings.ListView": {
+        "Text": "Modo lista",
+        "Hint": "Activa o desactiva la vista en lista."
+    },
+    "Farchievements.Settings.ChatMessage": {
+        "Text": "Mensaje de chat",
+        "Hint": "Envía un mensaje al chat por cada logro que consigue un usuario."
+    },
+    "Farchievements.Settings.loadPerPage": {
+        "Text": "Logros por página",
+        "Hint": "Cuántos logros se cargan a la vez."
+    },
+    "Farchievements.Settings.GameSettingsButton": {
+        "Text": "Botón en la configuración del juego",
+        "Hint": "Muestra el botón en la pestaña de configuración del juego."
+    },
+    "Farchievements.Settings.AchievementWindowTitle": {
+        "Text": "Título",
+        "Hint": "Título de la ventana de logros."
+    },
+    "Farchievements.Settings.PlayerBackColor": {
+        "Text": "Color de fondo del jugador",
+        "Hint": "Usa el color del jugador como esquema de fondo de la pantalla de logros."
+    },
+    "Farchievements.Settings.HideUnknown": {
+        "Text": "Ocultar logros desconocidos",
+        "Hint": "Oculta por completo a los jugadores los logros desconocidos."
+    },
+    "Farchievements.Settings.UnknownName": {
+        "Text": "Logro desconocido",
+        "Hint": "Nombre por defecto de un logro desconocido (déjalo vacío para desactivarlo)."
+    },
+    "Farchievements.Settings.AlwaysShowName": {
+        "Text": "Mostrar siempre el nombre",
+        "Hint": "Muestra siempre el nombre del logro."
+    },
+    "Farchievements.Settings.UnknownDes": {
+        "Text": "Descripción desconocida",
+        "Hint": "Descripción por defecto de un logro desconocido (déjala vacía para desactivarla)."
+    },
+    "Farchievements.Settings.ShowSecretAsUnknown": {
+        "Text": "Mostrar los logros secretos como desconocidos",
+        "Hint": "Los jugadores ven que existe un logro secreto, pero no su nombre, descripción ni icono. No tiene efecto mientras los logros desconocidos estén ocultos."
+    },
+    "Farchievements.Settings.AlwaysShowDes": {
+        "Text": "Mostrar siempre la descripción",
+        "Hint": "Muestra siempre la descripción del logro."
+    },
+    "Farchievements.Settings.showAchOnStartup": {
+        "Text": "No mostrar los logros al entrar",
+        "Hint": "Los logros dejan de mostrarse cuando el usuario entra en el mundo."
+    },
+    "Farchievements.Settings.DescriptionOnHover": {
+        "Text": "Descripción al pasar el cursor",
+        "Hint": "Muestra la descripción solo al pasar el cursor sobre el logro."
+    },
+    "Farchievements.Settings.achamount": {
+        "Text": "Cantidad de logros",
+        "Hint": "Número de logros."
+    },
+    "Farchievements.Settings.standarticon": {
+        "Text": "Icono de logro predeterminado",
+        "Hint": "Icono que se usa en los logros nuevos."
+    },
+    "Farchievements.Settings.standardBackground": {
+        "Text": "Fondo predeterminado del visor de logros",
+        "Hint": "Fondo que aparece detrás de la lista de logros."
+    },
+    "Farchievements.Settings.bannerBackground": {
+        "Text": "Fondo del banner",
+        "Hint": "Fondo del banner de logro (2000 x 180 px)."
+    },
+    "Farchievements.Settings.achievementStinger": {
+        "Text": "Fanfarria de logro",
+        "Hint": "Audio largo que se reproduce en algunas animaciones."
+    },
+    "Farchievements.Settings.achievementStingerVolume": {
+        "Text": "Volumen de la fanfarria",
+        "Hint": "Volumen de las fanfarrias; se recomienda mantenerlo bajo."
+    },
+    "Farchievements.Settings.achpretext": {
+        "Text": "Prefijo de logro nuevo",
+        "Hint": "Texto que aparece delante del nombre del logro en el banner."
+    },
+    "Farchievements.Settings.greyscale": {
+        "Text": "Logros no obtenidos en gris",
+        "Hint": "Muestra el icono del logro en escala de grises en lugar del icono misterioso."
+    },
+    "Farchievements.Settings.mystery": {
+        "Text": "Icono misterioso",
+        "Hint": "Icono predeterminado de los logros desconocidos."
+    },
+    "Farchievements.Settings.AchievementData": {
+        "Text": "AchievementData (NO TOCAR)",
+        "Hint": "Aquí se guardan los datos de los logros. !!NO TOCAR!!"
+    },
+    "Farchievements.Settings.achievementdataNEW": {
+        "Text": "AchievementDataNEW (NO TOCAR)",
+        "Hint": "Aquí se guardan los nuevos datos de los logros. !!NO TOCAR!!"
+    },
+    "Farchievements.Settings.ClientDataList": {
+        "Text": "ClientDataList (NO TOCAR)",
+        "Hint": "Se sincroniza entre clientes. !!NO TOCAR!!"
+    },
+    "Farchievements.Settings.ClientData": {
+        "Text": "ClientData (NO TOCAR)",
+        "Hint": "Los logros de tu cliente. !!NO TOCAR!!"
+    },
+    "Farchievements.Settings.loadSettingsForPlayer": {
+        "Text": "loadSettingsForPlayer (NO TOCAR)",
+        "Hint": "Dato interno. !!NO TOCAR!!"
+    },
+    "Farchievements.Settings.bannerAnimation": {
+        "Text": "Animación del banner",
+        "Hint": "Elige la animación y el tipo de sonido del banner."
+    },
+    "Farchievements.Settings.achievementSound": {
+        "Text": "Sonido de logro",
+        "Hint": "Audio corto que se reproduce en algunas animaciones."
+    },
+    "Farchievements.Settings.achievementSoundVolume": {
+        "Text": "Volumen del sonido de logro",
+        "Hint": "Volumen del sonido; se recomienda mantenerlo bajo."
+    },
+    "Farchievements.Notification": {
+        "Prefix": "Farchievements | ",
+        "PlayerIdChanged": "Han cambiado los ID de jugador; se ha purgado el jugador con ID: ",
+        "UserDoesNotExist": "Este usuario no existe.",
+        "NoAchievements": "Este usuario no tiene ningún logro.",
+        "OverwriteWithNothing": "No deberías sobrescribir los datos con nada.",
+        "InvalidData": "Los datos no parecen válidos; comprueba que has copiado los correctos.",
+        "NoChange": "Los datos no han cambiado.",
+        "Overwritten": "Se han sobrescrito los logros de este mundo.",
+        "CopiedToClipboard": "Logros copiados al portapapeles.",
+        "OpenFailed": "No se pudo abrir la ventana de logros. Revisa la consola para más detalles.",
+        "CheckPlayer": "¿Está bien escrito el nombre del jugador?",
+        "CheckAchievement": "¿Está bien escrito el nombre del logro?",
+        "Removed": "Logro «{achievement}» retirado al jugador «{player}».",
+        "MigrationStart": "Iniciando la migración de datos antiguos...",
+        "MigrationDone": "Migración terminada",
+        "NotFound": "No se encontró el logro «{name}».",
+        "PlayerNotFound": "No se encontró el jugador con ID «{id}».",
+        "DoesNotHave": "El jugador «{player}» no tiene este logro.",
+        "AlreadyHas": "Este jugador ya tiene el logro",
+        "BannerMissing": "Falta el elemento del banner: abre una sesión con un jugador o espera a que termine de cargar.",
+        "SimulateFailed": "Error al simular el banner: {error}",
+        "CouldNotLoad": "No se pudieron cargar tus datos",
+        "DuplicateName": "Ya existe un logro con ese nombre; se ha añadido un número."
+    },
+    "Farchievements.Html.Repeatable": "Repetible",
+    "Farchievements.Html.MaxTimes": "Máximo de veces",
+    "Farchievements.Html.Unlimited": "Sin límite",
+    "Farchievements.Html.TimesEarned": "Veces conseguido",
+    "Farchievements.Html.Secret": "Secreto",
+    "Farchievements.Title": "Farchievements",
+    "Farchievements.Achievement": "Logro",
+    "Farchievements.Achievements": "Logros",
+    "Farchievements.ViewAchievements": "Ver logros",
+    "Farchievements.NewAchievement": "Nuevo logro:",
+    "Farchievements.AchievementsSynced": "Logros sincronizados",
+    "Farchievements.GainedAchivement": "ha conseguido el",
+    "Farchievements.Html.SeeEverything": "Ver todo",
+    "Farchievements.Html.Scoreboard": "Marcador",
+    "Farchievements.Html.GMView": "Vista DJ",
+    "Farchievements.Html.YourAchievements": "Tus logros",
+    "Farchievements.Html.MyAchievements": "Mis logros",
+    "Farchievements.Html.PlayersAchievements": ": logros",
+    "Farchievements.Html.PushChangesNow": "Clic para enviar los cambios ahora",
+    "Farchievements.Html.ScoreText": "Puntos",
+    "Farchievements.Html.GlowText": "Brillo",
+    "Farchievements.Html.LoadPerPage": "Logros por página",
+    "Farchievements.Html.AmountNeeded": "Cantidad necesaria",
+    "Farchievements.Html.ValuetoRoll": "Valor a sacar",
+    "Farchievements.Html.ProgressType": "Tipo de progreso",
+    "Farchievements.Html.DiceType": "Tipo de dado",
+    "Farchievements.Html.ChainLength": "Longitud de la cadena",
+    "Farchievements.Html.BannerStyle": "Banner",
+    "Farchievements.Html.BannerDefault": "Predeterminado (ajuste global)",
+    "Farchievements.Html.CardStyle": "Tipo de tarjeta",
+    "Farchievements.Html.CardStyleDefault": "Estándar",
+    "Farchievements.Html.ImportExport": {
+        "Title": "Farchievements: importar y exportar",
+        "Body": "Herramienta para importar y exportar tus logros. <b>¡Haz una copia de seguridad de todo antes de plantearte sobrescribir!</b>",
+        "ClipboardOverwrite": "Sobrescribir desde el portapapeles",
+        "CopyToClipboard": "Copiar al portapapeles",
+        "DataLabel": "JSON de logros",
+        "Download": "Descargar JSON",
+        "ExportTitle": "Exportar",
+        "Format": "Formatear",
+        "Import": "Importar / Sobrescribir",
+        "ImportPlaceholder": "Pega aquí el JSON de logros",
+        "ImportTitle": "Importar",
+        "LoadFile": "Cargar archivo",
+        "NoImportData": "Sin datos para importar",
+        "PreviewEmpty": "Aquí aparecerá la vista previa de la importación."
+    },
+    "Farchievements.Html.SanitySaver": {
+        "Title": "Farchievements | salvacordura",
+        "Body1": "<p>Parece que tienes <b>",
+        "Body2": " logros nuevos</b> por ver. ¿Quieres saltarte las animaciones o verlas todas?</p>",
+        "ButtonSeeAll": "Ver todas las animaciones",
+        "ButtonSkip": "Saltar"
+    },
+    "Farchievements.UI.SimulateBanner": "Simular banner",
+    "Farchievements.UI.SimulateBannerTitle": "Clic derecho en un logro para ver su banner de desbloqueo en tu pantalla (solo el DJ).",
+    "Farchievements.UI.Style": "Estilo",
+    "Farchievements.UI.StyleTitle": "Animación de banner predeterminada. La elegida en cada logro (modo edición) tiene prioridad.",
+    "Farchievements.UI.Columns": "Columnas",
+    "Farchievements.UI.ColumnsTitle": "Logros por fila en el editor",
+    "Farchievements.UI.AddAchievement": "Añadir logro",
+    "Farchievements.UI.Delete": "Eliminar",
+    "Farchievements.UI.Page": "Página {page}",
+    "Farchievements.UI.PageOf": "Página {page} / {total}",
+    "Farchievements.UI.SearchPlaceholder": "Buscar logros...",
+    "Farchievements.Sort.default": "Orden original",
+    "Farchievements.Sort.name": "Nombre",
+    "Farchievements.Sort.gained": "Fecha de obtención",
+    "Farchievements.Sort.color": "Color",
+    "Farchievements.Sort.points": "Puntos",
+    "Farchievements.BannerAnim.slidein.Name": "Caída y pausa",
+    "Farchievements.BannerAnim.fadeOut.Name": "Fundido suave",
+    "Farchievements.BannerAnim.xboxPop.Name": "Aviso en esquina",
+    "Farchievements.BannerAnim.psTrophy.Name": "Cristal deslizante",
+    "Farchievements.BannerAnim.darkSouls.Name": "Revelación ominosa",
+    "Farchievements.BannerAnim.cyberpunkGlitch.Name": "Glitch de neón",
+    "Farchievements.BannerAnim.skyrimReveal.Name": "Resplandor tallado",
+    "Farchievements.BannerAnim.slidein.Long": "Caída y pausa — baja, permanece y se retira (sonido largo)",
+    "Farchievements.BannerAnim.fadeOut.Long": "Fundido suave — aparece y desaparece con suavidad (sonido corto)",
+    "Farchievements.BannerAnim.xboxPop.Long": "Aviso en esquina — caja sencilla arriba a la derecha (sonido corto)",
+    "Farchievements.BannerAnim.psTrophy.Long": "Cristal deslizante — entrada elegante desde arriba (sonido corto)",
+    "Farchievements.BannerAnim.darkSouls.Long": "Revelación ominosa — centrada, dramática y lenta (sonido largo)",
+    "Farchievements.BannerAnim.cyberpunkGlitch.Long": "Glitch de neón — temblor RGB que se estabiliza (sonido largo)",
+    "Farchievements.BannerAnim.skyrimReveal.Long": "Resplandor tallado — crece con un brillo cálido (sonido largo)",
+    "Farchievements.CardColor.gold": "Oro",
+    "Farchievements.CardColor.silver": "Plata",
+    "Farchievements.CardColor.bronze": "Bronce",
+    "Farchievements.CardColor.green": "Verde",
+    "Farchievements.CardColor.red": "Rojo",
+    "Farchievements.CardColor.purple": "Morado",
+    "Farchievements.CardColor.holographic": "Holográfico",
+    "Farchievements.ProgressKind.standard": "Estándar",
+    "Farchievements.ProgressKind.count": "Contador",
+    "Farchievements.ProgressKind.dice": "Dado",
+    "Farchievements.ProgressKind.diceChain": "Cadena de dados",
+    "Farchievements.Popup.Title": "¡Logro desbloqueado!",
+    "Farchievements.Popup.Received": "Obtenido",
+    "Farchievements.Popup.Close": "Cerrar",
+    "Farchievements.Chat.Gained": "Logro conseguido:",
+    "Farchievements.Defaults.PreText": "Logro conseguido: ",
+    "Farchievements.Defaults.UnknownName": "Logro desconocido",
+    "Farchievements.Settings.CardMode": {
+        "Text": "Tarjetas animadas",
+        "Hint": "Las tarjetas reaccionan al cursor con una inclinación 3D al estilo Steam, un brillo holográfico y luz dinámica. Desactívalo para tarjetas planas."
+    },
+    "Farchievements.Settings.SimulateBanner": {
+        "Text": "Simular banner (DJ)",
+        "Hint": "Con clic derecho en un logro se reproduce su banner en tu pantalla como vista previa, sin concedérselo a ningún jugador."
+    },
+    "Farchievements.Settings.currentPage": {
+        "Text": "Página actual",
+        "Hint": "Página mostrada en la ventana de logros."
+    },
+    "Farchievements.Settings.lastSearchTerm": {
+        "Text": "Última búsqueda",
+        "Hint": "Guarda la última búsqueda; se borra al abrir la ventana."
+    },
+    "Farchievements.Settings.lastSortType": {
+        "Text": "Último orden",
+        "Hint": "Guarda el orden seleccionado."
+    }
+}

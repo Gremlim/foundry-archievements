@@ -1,160 +1,153 @@
 {
-	"Farchievements.Settings.EnableAchievementPopup": {
-		"Text": "Erfolgspopups aktivieren",
-		"Hint": "Wenn aktiviert, erhalten Spieler ein Popup, wenn sie einen Erfolg freischalten."
-	},
-	"Farchievements.Settings.DisableAchievementBanner": {
-		"Text": "Erfolgsbanner deaktivieren",
-		"Hint": "Wenn aktiviert, wird die Animation des Erfolgsbanners deaktiviert."
-	},
-    "Farchievements.Settings.EnableChatBarButton" : {
-        "Text":"Aktiviere Chat Schaltfläche",
-        "Hint": "Ermöglicht es, Farchivements aus dem Chat Protokoll zu öffnen."
+    "Farchievements.Settings.EnableAchievementPopup": {
+        "Text": "Erfolgspopups aktivieren",
+        "Hint": "Wenn aktiviert, erhalten Spieler ein Popup, wenn sie einen Erfolg freischalten."
     },
-	
-    "Farchievements.Settings.EnableAchievementMessage" : {
+    "Farchievements.Settings.DisableAchievementBanner": {
+        "Text": "Erfolgsbanner deaktivieren",
+        "Hint": "Wenn aktiviert, wird die Animation des Erfolgsbanners deaktiviert."
+    },
+    "Farchievements.Settings.EnableAchievementMessage": {
         "Text": "Aktiviere Chat Nachricht",
         "Hint": "Sendet eine Nachricht in den Chat, wenn ein Spieler eine Errungenschaft erhält."
     },
-    "Farchievements.Settings.EnableScoreboard" : {
+    "Farchievements.Settings.EnableScoreboard": {
         "Text": "Aktiviere Punktetafel",
         "Hint": "Erlaubt es den Spielern, eine Punktetafel einzusehen um zu vergleichen, wie viele Errungenschaften sie bisher erhalten haben."
     },
-    "Farchievements.Settings.EnableConfettiSupport" : {
+    "Farchievements.Settings.EnableConfettiSupport": {
         "Text": "Aktiviere Konfetti ",
         "Hint": "Aktiviere die Unterstützung für das 'Confetti' Modul."
     },
-    "Farchievements.Settings.EnableContextButton" : {
+    "Farchievements.Settings.EnableContextButton": {
         "Text": "Aktiviere Kontextmenü für die Spielerliste",
         "Hint": "Ermöglicht es, die Errungenschaften eines Spielers aus der Spielerliste zu öffnen."
     },
-    "Farchievements.Settings.OmniView" : {
+    "Farchievements.Settings.OmniView": {
         "Text": "Aktiviere OmniView",
         "Hint": "Schaltet die Option ein, alles zu sehen."
     },
-    "Farchievements.Settings.loadPerPage" : {
+    "Farchievements.Settings.loadPerPage": {
         "Text": "Ladeanzahl Achievements",
         "Hint": "Bestimmt wie viele Achievements pro Seite geladen werden."
     },
-    "Farchievements.Settings.GameSettingsButton" : {
+    "Farchievements.Settings.GameSettingsButton": {
         "Text": "Schaltfläche in den Einstellungen",
         "Hint": "Aktiviere die Schaltfläche zum öffnen der Errungenschaften in den Spieleinstellungen."
     },
-    "Farchievements.Settings.AchievementWindowTitle" : {
+    "Farchievements.Settings.AchievementWindowTitle": {
         "Text": "Titel",
         "Hint": "Der Titel des Errungenschaftsfensters."
     },
-    "Farchievements.Settings.PlayerBackColor" : {
+    "Farchievements.Settings.PlayerBackColor": {
         "Text": "Spieler Hintergrundfarbe",
         "Hint": "Verwendet die Farbe des Spielers als Hintergrund des Errungenschaftsfensters."
     },
-    "Farchievements.Settings.HideUnknown" : {
+    "Farchievements.Settings.HideUnknown": {
         "Text": "Verstecke unbekannte Errungenschaften",
         "Hint": "Blendet Errungenschaften aus, die der Spieler nicht besitzt."
     },
-    "Farchievements.Settings.UnknownName" : {
+    "Farchievements.Settings.UnknownName": {
         "Text": "Unbekannte Errungenschaft",
         "Hint": "Standardname für unbekannte Errungenschaften (leer lassen um zu deaktivieren)."
     },
-    "Farchievements.Settings.AlwaysShowName" : {
+    "Farchievements.Settings.AlwaysShowName": {
         "Text": "Zeige Namen immer an",
         "Hint": "Zeige den Namen der Errungenschaft immer an."
     },
-    "Farchievements.Settings.UnknownDes" : {
+    "Farchievements.Settings.UnknownDes": {
         "Text": "Unbekannte Beschreibung",
         "Hint": "Standardbeschreibung für unbekannte Errungenschaften (leer lassen um zu deaktivieren)."
     },
-	"Farchievements.Settings.ShowSecretAsUnknown": {
-		"Text": "Geheime Erfolge als unbekannt anzeigen",
-		"Hint": "Spieler sehen, dass ein geheimer Erfolg existiert, aber weder Name noch Beschreibung oder Symbol. Ohne Wirkung, solange unbekannte Erfolge ausgeblendet sind."
-	},
-    "Farchievements.Settings.AlwaysShowDes" : {
+    "Farchievements.Settings.ShowSecretAsUnknown": {
+        "Text": "Geheime Erfolge als unbekannt anzeigen",
+        "Hint": "Spieler sehen, dass ein geheimer Erfolg existiert, aber weder Name noch Beschreibung oder Symbol. Ohne Wirkung, solange unbekannte Erfolge ausgeblendet sind."
+    },
+    "Farchievements.Settings.AlwaysShowDes": {
         "Text": "Zeige Beschreibung immer an",
         "Hint": "Zeige die Beschreibung der Errungenschaft immer an."
     },
-    "Farchievements.Settings.showAchOnStartup" : {
+    "Farchievements.Settings.showAchOnStartup": {
         "Text": "Deaktiviere Achievement-Start",
         "Hint": "Beim laden der Anwendungen werden keine Achievements mehr angezeigt."
     },
-    "Farchievements.Settings.DescriptionOnHover" : {
+    "Farchievements.Settings.DescriptionOnHover": {
         "Text": "Beschreibung beim Hover",
         "Hint": "Zeige die Beschreibung nur an, wenn die Maus über die Errungenschaft bewegt wird."
     },
-
-    "Farchievements.Settings.achamount" : {
+    "Farchievements.Settings.achamount": {
         "Text": "Anzahl der Errungenschaften",
-        "Hint": "AchAmount."
+        "Hint": "Anzahl der Errungenschaften."
     },
-    "Farchievements.Settings.standarticon" : {
+    "Farchievements.Settings.standarticon": {
         "Text": "Standard Bild für Errungenschaften",
         "Hint": "Das Standard Bild, das beim Hinzufügen einer neuen Errungenschaft verwendet werden soll."
     },
-    "Farchievements.Settings.standardBackground" : {
+    "Farchievements.Settings.standardBackground": {
         "Text": "Standard Hintergrund für den Errungenschaften-Viewer",
         "Hint": "Der Hintergrund hinter der jeweiligen Liste von Errungenschaften."
     },
-    "Farchievements.Settings.bannerBackground" : {
+    "Farchievements.Settings.bannerBackground": {
         "Text": "Banner Hintergund",
         "Hint": "Der Hintergrund des Errungenschaftsbanners, welches angezeigt wird, wenn ein Spieler eine Errungenschaft erhält (2000x180 px)."
     },
-    "Farchievements.Settings.achievementStinger" : {
+    "Farchievements.Settings.achievementStinger": {
         "Text": "Errungenschafts-Ton",
         "Hint": "Das (längere) Geräusch das während der Animation einer neuen Errungenschaft abgespielt werden soll."
     },
-    "Farchievements.Settings.achievementStingerVolume" : {
+    "Farchievements.Settings.achievementStingerVolume": {
         "Text": "Errungenschafts-Ton Lautstärke",
         "Hint": "Die Lautstärke des Tons der abgespielt wird, niedriger Wert empfohlen."
     },
-    "Farchievements.Settings.achpretext" : {
+    "Farchievements.Settings.achpretext": {
         "Text": "Präfix bei neuen Errungenschaften",
         "Hint": "Das Präfix, das vor dem Namen der Errungenschaft angezeigt wird, wenn ein Spieler eine neue erhält."
     },
-    "Farchievements.Settings.greyscale" : {
+    "Farchievements.Settings.greyscale": {
         "Text": "Graustufe",
         "Hint": "Zeigt die Bilder der unbekannten Errungenschaften in Graufstufen an, anstatt das Geheimnissymbol zu verwenden."
     },
-    "Farchievements.Settings.mystery" : {
+    "Farchievements.Settings.mystery": {
         "Text": "Geheimnissymbol",
         "Hint": "Das Standardbild, welches bei unbekannten Errungenschaften verwendet werden soll."
     },
-    "Farchievements.Settings.ListView" : {
+    "Farchievements.Settings.ListView": {
         "Text": "Listenmodus",
         "Hint": "Eine komprimierte Ansicht der Achievements"
     },
-    "Farchievements.Settings.ChatMessage" : {
+    "Farchievements.Settings.ChatMessage": {
         "Text": "Chat Nachricht",
         "Hint": "Schickt eine Nachricht in den Chat für jedes erhaltene Achievement. "
     },
-    "Farchievements.Settings.AchievementData" : {
-        "Text": "AchievementData (DONTTOUCH)",
-        "Hint": "The data for the achievements is saved here !!DONT TOUCH!!"
+    "Farchievements.Settings.AchievementData": {
+        "Text": "AchievementData (NICHT ÄNDERN)",
+        "Hint": "Hier werden die Erfolgsdaten gespeichert. !!NICHT ÄNDERN!!"
     },
-    "Farchievements.Settings.ClientDataList" : {
-        "Text": "ClientDataList (DONTTOUCH)",
-        "Hint": "Will be synced between clients !!DONT TOUCH!!"
+    "Farchievements.Settings.ClientDataList": {
+        "Text": "ClientDataList (NICHT ÄNDERN)",
+        "Hint": "Wird zwischen den Clients synchronisiert. !!NICHT ÄNDERN!!"
     },
-    "Farchievements.Settings.ClientData" : {
-        "Text": "ClientData (DONTTOUCH)",
-        "Hint": "Your clients achievements !!DONT TOUCH!!"
+    "Farchievements.Settings.ClientData": {
+        "Text": "ClientData (NICHT ÄNDERN)",
+        "Hint": "Die Erfolge deines Clients. !!NICHT ÄNDERN!!"
     },
-    "Farchievements.Settings.loadSettingsForPlayer" : {
-        "Text": "loadSettingsForPlayer (DONTTOUCH)",
-        "Hint": "loadSettingsForPlayer !!DONT TOUCH!!"
+    "Farchievements.Settings.loadSettingsForPlayer": {
+        "Text": "loadSettingsForPlayer (NICHT ÄNDERN)",
+        "Hint": "Intern. !!NICHT ÄNDERN!!"
     },
-	"Farchievements.Settings.bannerAnimation" : {
+    "Farchievements.Settings.bannerAnimation": {
         "Text": "Banner Animation",
         "Hint": "Wähle die Animation und die Art des Sounds der Abgespielt wird"
-    },	
-    "Farchievements.Settings.achievementSound" : {
+    },
+    "Farchievements.Settings.achievementSound": {
         "Text": "Errungenschafts-Sound",
         "Hint": "Das (kurze) Geräusch das während der Animation einer neuen Errungenschaft abgespielt werden soll."
     },
-    "Farchievements.Settings.achievementSoundVolume" : {
+    "Farchievements.Settings.achievementSoundVolume": {
         "Text": "Errungenschafts-Sound Lautstärke",
         "Hint": "Die Lautstärke des Tons der abgespielt wird, niedriger Wert empfohlen."
     },
-    
-    "Farchievements.Notification":{
+    "Farchievements.Notification": {
         "Prefix": "Farchievements | ",
         "PlayerIdChanged": "Die Spieler-IDs haben sich verändert, Spieler mit folgender Id wurde bereinigt: ",
         "UserDoesNotExist": "Dieser Benutzer existiert nicht.",
@@ -163,21 +156,33 @@
         "InvalidData": "Diese Daten scheinen ungültig zu sein, bitte stelle sicher, dass du die korrekten Daten kopierst.",
         "NoChange": "Die Daten haben sich nicht verändert.",
         "Overwritten": "Die Errungenschaften dieser Welt wurden überschrieben.",
-        "CopiedToClipboard": "Errungenschaften in die Zwischenablage kopiert."
+        "CopiedToClipboard": "Errungenschaften in die Zwischenablage kopiert.",
+        "OpenFailed": "Das Erfolgsfenster konnte nicht geöffnet werden. Details in der Konsole.",
+        "CheckPlayer": "Ist der Spielername korrekt?",
+        "CheckAchievement": "Ist der Name des Erfolgs korrekt?",
+        "Removed": "Erfolg „{achievement}“ von Spieler „{player}“ entfernt.",
+        "MigrationStart": "Migration alter Daten beginnt...",
+        "MigrationDone": "Migration abgeschlossen",
+        "NotFound": "Erfolg „{name}“ nicht gefunden.",
+        "PlayerNotFound": "Spieler mit ID „{id}“ nicht gefunden.",
+        "DoesNotHave": "Spieler „{player}“ besitzt diesen Erfolg nicht.",
+        "AlreadyHas": "Dieser Spieler hat den Erfolg bereits",
+        "BannerMissing": "Banner-Element fehlt – öffne eine Sitzung mit einem Spieler oder warte, bis alles geladen ist.",
+        "SimulateFailed": "Banner-Simulation fehlgeschlagen: {error}",
+        "CouldNotLoad": "Deine Daten konnten nicht geladen werden",
+        "DuplicateName": "Es gibt bereits einen Erfolg mit diesem Namen; eine Nummer wurde angehängt."
     },
-    
-	"Farchievements.Html.Repeatable": "Wiederholbar",
-	"Farchievements.Html.MaxTimes": "Maximale Anzahl",
-	"Farchievements.Html.Unlimited": "Unbegrenzt",
-	"Farchievements.Html.TimesEarned": "Anzahl erhalten",
-	"Farchievements.Html.Secret": "Geheim",
+    "Farchievements.Html.Repeatable": "Wiederholbar",
+    "Farchievements.Html.MaxTimes": "Maximale Anzahl",
+    "Farchievements.Html.Unlimited": "Unbegrenzt",
+    "Farchievements.Html.TimesEarned": "Anzahl erhalten",
+    "Farchievements.Html.Secret": "Geheim",
     "Farchievements.Title": "Farchievements",
     "Farchievements.Achievement": "Errungenschaft",
     "Farchievements.Achievements": "Errungenschaften",
     "Farchievements.ViewAchievements": "Zeige Errungenschaften an",
     "Farchievements.NewAchievement": "Neue Errungenschaft:",
     "Farchievements.GainedAchivement": "erhält die",
-
     "Farchievements.Html.SeeEverything": "Alles sehen",
     "Farchievements.Html.Scoreboard": "Punktetafel",
     "Farchievements.Html.GMView": "SL-Ansicht",
@@ -185,16 +190,15 @@
     "Farchievements.Html.MyAchievements": "Meine Errungenschaften",
     "Farchievements.Html.PlayersAchievements": "s Errungenschaften",
     "Farchievements.Html.PushChangesNow": "Klicken um Änderungen jetzt zu verteilen",
-	"Farchievements.Html.ScoreText": "Wert",
+    "Farchievements.Html.ScoreText": "Wert",
     "Farchievements.Html.GlowText": "Leuchtend",
     "Farchievements.Html.LoadPerPage": "Achievements pro Seite",
-    "Farchievements.Html.AmountNeeded": "Benötigte Menge", 
-    "Farchievements.Html.ValuetoRoll": "Wert zum Würfeln", 
-    "Farchievements.Html.ProgressType": "Fortschrittstyp", 
-    "Farchievements.Html.DiceType": "Würfeltyp", 
+    "Farchievements.Html.AmountNeeded": "Benötigte Menge",
+    "Farchievements.Html.ValuetoRoll": "Wert zum Würfeln",
+    "Farchievements.Html.ProgressType": "Fortschrittstyp",
+    "Farchievements.Html.DiceType": "Würfeltyp",
     "Farchievements.Html.ChainLength": "Kettenlänge",
-
-    "Farchievements.Html.ImportExport":{
+    "Farchievements.Html.ImportExport": {
         "Title": "Farchievement Import/Export",
         "Body": "Ein kleines Werkzeug um deine Errungenschaften zu importieren und zu exportieren. <br><b>Bitte erstelle ein Backup, bevor du daran denkst, überschreiben zu drücken!</b>",
         "ClipboardOverwrite": "Aus Zwischenablage überschreiben",
@@ -210,11 +214,91 @@
         "NoImportData": "Keine Importdaten",
         "PreviewEmpty": "Die Importvorschau erscheint hier."
     },
-	"Farchievements.Html.SanitySaver":{
+    "Farchievements.Html.SanitySaver": {
         "Title": "Farchievements | Vernunftretter",
         "Body1": "<p>Sieht aus, als hättest du das Abspielen von<b>",
         "Body2": " neuen</b>  Errungenschaften vor dir. Möchtest du deine Vernunft bewahren und diese Überspringen, oder alle ansehen?</p>",
         "ButtonSeeAll": "Lebenszeit verschwenden",
         "ButtonSkip": "Überspringen"
+    },
+    "Farchievements.Settings.EnableSidebarButton": {
+        "Text": "Schaltfläche in der rechten Seitenleiste",
+        "Hint": "Zeigt die Farchievements-Schaltfläche in der rechten Seitenleiste."
+    },
+    "Farchievements.Settings.achievementdataNEW": {
+        "Text": "AchievementDataNEW (NICHT ÄNDERN)",
+        "Hint": "Hier werden die neuen Erfolgsdaten gespeichert. !!NICHT ÄNDERN!!"
+    },
+    "Farchievements.AchievementsSynced": "Errungenschaften synchronisiert",
+    "Farchievements.Html.BannerStyle": "Banner",
+    "Farchievements.Html.BannerDefault": "Standard (globale Einstellung)",
+    "Farchievements.Html.CardStyle": "Kartentyp",
+    "Farchievements.Html.CardStyleDefault": "Standard",
+    "Farchievements.UI.SimulateBanner": "Banner simulieren",
+    "Farchievements.UI.SimulateBannerTitle": "Rechtsklick auf einen Erfolg zeigt sein Banner auf deinem Bildschirm (nur SL).",
+    "Farchievements.UI.Style": "Stil",
+    "Farchievements.UI.StyleTitle": "Standard-Banneranimation. Die Einstellung einzelner Erfolge im Bearbeitungsmodus hat Vorrang.",
+    "Farchievements.UI.Columns": "Spalten",
+    "Farchievements.UI.ColumnsTitle": "Erfolge pro Zeile im Editor",
+    "Farchievements.UI.AddAchievement": "Erfolg hinzufügen",
+    "Farchievements.UI.Delete": "Löschen",
+    "Farchievements.UI.Page": "Seite {page}",
+    "Farchievements.UI.PageOf": "Seite {page} / {total}",
+    "Farchievements.UI.SearchPlaceholder": "Erfolge suchen...",
+    "Farchievements.Sort.default": "Standard",
+    "Farchievements.Sort.name": "Name",
+    "Farchievements.Sort.gained": "Erhalten am",
+    "Farchievements.Sort.color": "Farbe",
+    "Farchievements.Sort.points": "Punkte",
+    "Farchievements.BannerAnim.slidein.Name": "Fallen & Halten",
+    "Farchievements.BannerAnim.fadeOut.Name": "Sanftes Einblenden",
+    "Farchievements.BannerAnim.xboxPop.Name": "Ecken-Einblendung",
+    "Farchievements.BannerAnim.psTrophy.Name": "Glas-Gleiten",
+    "Farchievements.BannerAnim.darkSouls.Name": "Düstere Enthüllung",
+    "Farchievements.BannerAnim.cyberpunkGlitch.Name": "Neon-Glitch",
+    "Farchievements.BannerAnim.skyrimReveal.Name": "Gemeißeltes Leuchten",
+    "Farchievements.BannerAnim.slidein.Long": "Fallen & Halten — gleitet herab, verweilt, zieht sich zurück (langer Ton)",
+    "Farchievements.BannerAnim.fadeOut.Long": "Sanftes Einblenden — weiches Ein- und Ausblenden (kurzer Ton)",
+    "Farchievements.BannerAnim.xboxPop.Long": "Ecken-Einblendung — schlichte Box oben rechts (kurzer Ton)",
+    "Farchievements.BannerAnim.psTrophy.Long": "Glas-Gleiten — elegantes Gleiten von oben (kurzer Ton)",
+    "Farchievements.BannerAnim.darkSouls.Long": "Düstere Enthüllung — zentriert, dramatisch, langsam (langer Ton)",
+    "Farchievements.BannerAnim.cyberpunkGlitch.Long": "Neon-Glitch — RGB-Flackern, das einrastet (langer Ton)",
+    "Farchievements.BannerAnim.skyrimReveal.Long": "Gemeißeltes Leuchten — wächst mit warmem Schein (langer Ton)",
+    "Farchievements.CardColor.gold": "Gold",
+    "Farchievements.CardColor.silver": "Silber",
+    "Farchievements.CardColor.bronze": "Bronze",
+    "Farchievements.CardColor.green": "Grün",
+    "Farchievements.CardColor.red": "Rot",
+    "Farchievements.CardColor.purple": "Lila",
+    "Farchievements.CardColor.holographic": "Holografisch",
+    "Farchievements.ProgressKind.standard": "Standard",
+    "Farchievements.ProgressKind.count": "Zähler",
+    "Farchievements.ProgressKind.dice": "Würfel",
+    "Farchievements.ProgressKind.diceChain": "Würfelkette",
+    "Farchievements.Popup.Title": "Erfolg freigeschaltet!",
+    "Farchievements.Popup.Received": "Erhalten",
+    "Farchievements.Popup.Close": "Schließen",
+    "Farchievements.Chat.Gained": "Erfolg erhalten:",
+    "Farchievements.Defaults.PreText": "Erfolg erhalten: ",
+    "Farchievements.Defaults.UnknownName": "Unbekannter Erfolg",
+    "Farchievements.Settings.CardMode": {
+        "Text": "Animierte Karten",
+        "Hint": "Die Erfolgskarten reagieren mit 3D-Neigung, Holo-Glanz und dynamischer Helligkeit auf den Mauszeiger. Deaktivieren für flache Karten."
+    },
+    "Farchievements.Settings.SimulateBanner": {
+        "Text": "Banner simulieren (SL)",
+        "Hint": "Ein Rechtsklick auf einen Erfolg spielt das Banner als Vorschau ab, ohne den Erfolg zu vergeben."
+    },
+    "Farchievements.Settings.currentPage": {
+        "Text": "Aktuelle Seite",
+        "Hint": "Im Erfolgsfenster angezeigte Seite."
+    },
+    "Farchievements.Settings.lastSearchTerm": {
+        "Text": "Letzter Suchbegriff",
+        "Hint": "Speichert die letzte Suche; wird beim Öffnen zurückgesetzt."
+    },
+    "Farchievements.Settings.lastSortType": {
+        "Text": "Letzte Sortierung",
+        "Hint": "Speichert die gewählte Sortierung."
     }
 }

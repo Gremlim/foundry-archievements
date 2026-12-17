@@ -1,8 +1,10 @@
 # Changelog
 
-## 15.1.0
-- New (#70): repeatable achievements. Each achievement can be marked as repeatable, with an optional maximum. Every repetition adds its score again.
-- Repetitions are added by the GM (- and + buttons), by a full counter and by dice or dice chains, and are announced with banner and chat message.
+## 15.2.0
+- New: Spanish translation (`lang/es.json`).
+- Texts that were written in English inside the code now come from the language files (window controls, sort options, editor, popup, chat card, notifications, banner animation names).
+- Fix: setting names and hints are registered as translation keys; the sidebar button setting was always shown in English.
+- Fix: missing German and Japanese texts added; eight Japanese editor labels showed the raw translation key.
 
 ## 15.0.3
 - Fix (#73, #78): players can no longer open the popup of an achievement they do not own, whatever opens it.
