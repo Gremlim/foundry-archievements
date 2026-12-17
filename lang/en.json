@@ -71,6 +71,10 @@
         "Text": "Unknown Description",
         "Hint": "Standard description of unknown Achievement (leave empty to disable)"
     },
+    "Farchievements.Settings.ShowRewards": {
+        "Text": "Show rewards",
+        "Hint": "Players see a label on achievements that have a reward, but not what the reward is."
+    },
     "Farchievements.Settings.ShowSecretAsUnknown": {
         "Text": "Show secret achievements as unknown",
         "Hint": "Players see that a secret achievement exists, but not its name, description or icon. Has no effect while unknown achievements are hidden."
@@ -326,5 +330,39 @@
     "Farchievements.Macros.RestoreLabel": "Restore macros",
     "Farchievements.Macros.RestoreHint": "Creates again any Farchievements macro that has been deleted.",
     "Farchievements.Macros.Restored": "{count} macros created.",
-    "Farchievements.Macros.NothingToRestore": "All macros already exist."
+    "Farchievements.Macros.NothingToRestore": "All macros already exist.",
+    "Farchievements.Rewards.Label": "Reward",
+    "Farchievements.Rewards.Button": "Rewards",
+    "Farchievements.Rewards.Add": "none (add)",
+    "Farchievements.Rewards.Title": "Rewards: {name}",
+    "Farchievements.Rewards.XP": "XP",
+    "Farchievements.Rewards.Currency": "Coins",
+    "Farchievements.Rewards.Items": "Items and features",
+    "Farchievements.Rewards.Drop": "Drag items or features here.",
+    "Farchievements.Rewards.Quantity": "Quantity",
+    "Farchievements.Rewards.Remove": "Remove",
+    "Farchievements.Rewards.NotAnItem": "Only items and features can be dropped here.",
+    "Farchievements.Rewards.Delivery": "Delivery",
+    "Farchievements.Rewards.Auto": "Automatic, with a chat notice",
+    "Farchievements.Rewards.Confirm": "The GM confirms it in the chat",
+    "Farchievements.Rewards.Repeat": "Repetitions",
+    "Farchievements.Rewards.FirstOnly": "Only the first time",
+    "Farchievements.Rewards.EveryTime": "Every time",
+    "Farchievements.Rewards.Note": "Players who already have the achievement get nothing for it.",
+    "Farchievements.Rewards.Save": "Save",
+    "Farchievements.Rewards.Cancel": "Cancel",
+    "Farchievements.Rewards.CardTitle": "Pending reward",
+    "Farchievements.Rewards.Deliver": "Deliver",
+    "Farchievements.Rewards.Delivered": "Delivered",
+    "Farchievements.Rewards.NoCharacter": "{player} has no assigned character.",
+    "Farchievements.Rewards.StillDeliver": "{player} no longer has «{achievement}». Deliver the reward anyway?",
+    "Farchievements.Rewards.Received": "{actor} receives for «{achievement}»:",
+    "Farchievements.Rewards.Problems": "Not delivered:",
+    "Farchievements.Rewards.NotFound": "{item}: not found",
+    "Farchievements.Rewards.AlreadyHas": "{item}: already on the sheet",
+    "Farchievements.Rewards.NotAdded": "{item}: not added (choices cancelled)",
+    "Farchievements.Rewards.ItemFailed": "{item}: error while adding it",
+    "Farchievements.Rewards.NoXP": "XP: this sheet has no experience field",
+    "Farchievements.Rewards.NoCurrency": "Coins: this sheet has no coin fields",
+    "Farchievements.Rewards.Failed": "The reward for {player} could not be delivered (see the console)."
 }

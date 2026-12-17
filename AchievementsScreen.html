@@ -865,6 +865,9 @@
 						</div>`;
 					}
 				}
+				// Players only learn that there is a reward, never what it is.
+				const rewardBadgeHTML = (!game.user.isGM && !maskedSecret && game.settings.get('farchievements', 'ShowRewards') && farchievementsRewards.has(AchievementList[i]))
+					? `<span class="achRewardBadge"><i class="fas fa-gift"></i> ${game.i18n.localize('Farchievements.Rewards.Label')}</span>` : "";
 				document.getElementById('AchievementList').innerHTML += `
 				<div ${onClickFunction} id="Achievement-${i}" class="far-grid-item ${listView} ${known} ${cardStyleClass}" style="${greyscale} ${displayOptions} ${colorOptions} background:${color}; ${glowstyle}">
 					${AchName}
@@ -872,6 +875,7 @@
 					<p class="AchDescription" style="color:${color}; background:${getColorChange(color)};">${description}</p>
 					${progressBarHTML} <!-- Insert the progress bar here -->
 					${timesBadgeHTML}
+					${rewardBadgeHTML}
 					${glowStyleContainer}
 				</div>`;			}
 			document.getElementById("AchievementList").style.gridTemplateRows = "repeat(" + Math.round(loadAm / 6) + ", 1fr)";
@@ -1301,6 +1305,13 @@
 										</div>` : ""}
 									</div>`;
 
+				const rewardHTML = `<div class="achEditRewards">
+										<button type="button" class="achRewardButton" onclick="farchievementsRewards.edit(${AchievementList[i].id})">
+											<i class="fas fa-gift"></i>
+											<span>${game.i18n.localize('Farchievements.Rewards.Button')}: ${farchievementsRewards.summary(AchievementList[i])}</span>
+										</button>
+									</div>`;
+
 				for (let j = 0; j < playerList.length; j++) { // J = PLAYER_ID GENERATE CLICKABLE PLAYER LABELS
 					let dataPlayerID = j;
 
@@ -1448,6 +1459,7 @@
 							${secretHTML}
 						</div>
 						${repeatHTML}
+						${rewardHTML}
 						${cardStyleHTML}
 						${bannerHTML}
 						${progressHTML}

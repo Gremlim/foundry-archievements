@@ -1,5 +1,12 @@
 # Changelog
 
+## 15.6.1
+- Author, badges and issue tracker links now point to Gremlim/foundry-archievements. The credit to Handyfon and the license remain.
+- New: setting "Show rewards" (off by default). When on, players see a label on achievements that have a reward, without seeing what it is.
+
+## 15.6.0
+- New (#74): achievement rewards. Each achievement can give XP and coins (D&D 5e), items and features to the player's assigned character, automatically with a chat notice or after the GM confirms it in the chat. Repeatable achievements choose between the first time or every time. Taking an achievement away does not remove the reward, and it is not given again.
+
 ## 15.5.0
 - Changed: images and sounds moved to `assets/` (`icons`, `banners`, `backgrounds`, `sounds`, `screenshots`). Paths saved in existing worlds are updated when the GM joins.
 

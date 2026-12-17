@@ -2,16 +2,22 @@
   "id": "farchievements",
   "title": "Foundry Achievements",
   "description": "Achievements for FoundryVTT",
-  "version": "15.5.0",
+  "version": "15.6.1",
   "authors": [
     {
+      "name": "Gremlim",
+      "flags": {}
+    },
+    {
       "name": "Handyfon",
+      "url": "https://github.com/Handyfon",
       "flags": {}
     }
   ],
   "esmodules": [
     "AchievementsScreen.js",
-    "macros.js"
+    "macros.js",
+    "rewards.js"
   ],
   "styles": [
     {
@@ -51,6 +57,6 @@
     "minimum": "13",
     "verified": "14"
   },
-  "download": "https://github.com/Gremlim/foundry-archievements/releases/download/v15.5.0/module.zip",
+  "download": "https://github.com/Gremlim/foundry-archievements/releases/download/latest/module.zip",
   "flags": {}
 }

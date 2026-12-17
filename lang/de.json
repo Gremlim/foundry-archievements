@@ -59,6 +59,10 @@
         "Text": "Unbekannte Beschreibung",
         "Hint": "Standardbeschreibung für unbekannte Errungenschaften (leer lassen um zu deaktivieren)."
     },
+    "Farchievements.Settings.ShowRewards": {
+        "Text": "Belohnungen anzeigen",
+        "Hint": "Spieler sehen bei Erfolgen mit Belohnung ein Etikett, aber nicht, was die Belohnung ist."
+    },
     "Farchievements.Settings.ShowSecretAsUnknown": {
         "Text": "Geheime Erfolge als unbekannt anzeigen",
         "Hint": "Spieler sehen, dass ein geheimer Erfolg existiert, aber weder Name noch Beschreibung oder Symbol. Ohne Wirkung, solange unbekannte Erfolge ausgeblendet sind."
@@ -326,5 +330,39 @@
     "Farchievements.Macros.RestoreLabel": "Makros wiederherstellen",
     "Farchievements.Macros.RestoreHint": "Erstellt gelöschte Farchievements-Makros neu.",
     "Farchievements.Macros.Restored": "{count} Makros erstellt.",
-    "Farchievements.Macros.NothingToRestore": "Alle Makros sind bereits vorhanden."
+    "Farchievements.Macros.NothingToRestore": "Alle Makros sind bereits vorhanden.",
+    "Farchievements.Rewards.Label": "Belohnung",
+    "Farchievements.Rewards.Button": "Belohnungen",
+    "Farchievements.Rewards.Add": "keine (hinzufügen)",
+    "Farchievements.Rewards.Title": "Belohnungen: {name}",
+    "Farchievements.Rewards.XP": "EP",
+    "Farchievements.Rewards.Currency": "Münzen",
+    "Farchievements.Rewards.Items": "Gegenstände und Merkmale",
+    "Farchievements.Rewards.Drop": "Gegenstände oder Merkmale hierher ziehen.",
+    "Farchievements.Rewards.Quantity": "Menge",
+    "Farchievements.Rewards.Remove": "Entfernen",
+    "Farchievements.Rewards.NotAnItem": "Hier können nur Gegenstände oder Merkmale abgelegt werden.",
+    "Farchievements.Rewards.Delivery": "Übergabe",
+    "Farchievements.Rewards.Auto": "Automatisch, mit Hinweis im Chat",
+    "Farchievements.Rewards.Confirm": "Die Spielleitung bestätigt im Chat",
+    "Farchievements.Rewards.Repeat": "Wiederholungen",
+    "Farchievements.Rewards.FirstOnly": "Nur beim ersten Mal",
+    "Farchievements.Rewards.EveryTime": "Jedes Mal",
+    "Farchievements.Rewards.Note": "Wer den Erfolg schon hat, bekommt dafür nichts nachträglich.",
+    "Farchievements.Rewards.Save": "Speichern",
+    "Farchievements.Rewards.Cancel": "Abbrechen",
+    "Farchievements.Rewards.CardTitle": "Ausstehende Belohnung",
+    "Farchievements.Rewards.Deliver": "Übergeben",
+    "Farchievements.Rewards.Delivered": "Übergeben",
+    "Farchievements.Rewards.NoCharacter": "{player} hat keine zugewiesene Figur.",
+    "Farchievements.Rewards.StillDeliver": "{player} hat «{achievement}» nicht mehr. Belohnung trotzdem übergeben?",
+    "Farchievements.Rewards.Received": "{actor} erhält für «{achievement}»:",
+    "Farchievements.Rewards.Problems": "Nicht übergeben:",
+    "Farchievements.Rewards.NotFound": "{item}: nicht gefunden",
+    "Farchievements.Rewards.AlreadyHas": "{item}: bereits auf dem Bogen",
+    "Farchievements.Rewards.NotAdded": "{item}: nicht hinzugefügt (Auswahl abgebrochen)",
+    "Farchievements.Rewards.ItemFailed": "{item}: Fehler beim Hinzufügen",
+    "Farchievements.Rewards.NoXP": "EP: dieser Bogen hat kein Erfahrungsfeld",
+    "Farchievements.Rewards.NoCurrency": "Münzen: dieser Bogen hat keine Münzfelder",
+    "Farchievements.Rewards.Failed": "Die Belohnung für {player} konnte nicht übergeben werden (siehe Konsole)."
 }

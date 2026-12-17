@@ -71,6 +71,7 @@ globalThis.farchievementsSave = async function (data, { imported = false } = {})
 		used.add(entry.id);
 	}
 	if (last !== previous) await game.settings.set('farchievements', 'lastAchievementId', last);
+	await globalThis.farchievementsRewards?.settle(stored, list, { imported });
 	return game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(list));
 };
 Hooks.once('init', function() {
@@ -256,6 +257,14 @@ Hooks.once('init', function() {
 	game.settings.register('farchievements', 'AlwaysShowDes', {
         name: 'Farchievements.Settings.AlwaysShowDes.Text',
         hint: 'Farchievements.Settings.AlwaysShowDes.Hint',
+        scope: 'world',
+        config: true,
+        default: false,
+        type: Boolean,
+    });
+	game.settings.register('farchievements', 'ShowRewards', {
+        name: 'Farchievements.Settings.ShowRewards.Text',
+        hint: 'Farchievements.Settings.ShowRewards.Hint',
         scope: 'world',
         config: true,
         default: false,

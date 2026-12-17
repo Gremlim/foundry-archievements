@@ -3,17 +3,17 @@
 > **Note:** this module is based on [Farchievements by Handyfon](https://github.com/Handyfon/Farchievements). This repository is a fork maintained by [Gremlim](https://github.com/Gremlim/foundry-archievements).
 
 
-![Latest Release Download Count](https://img.shields.io/github/downloads/Handyfon/Farchievements/v14.0/module.zip?color=2b82fc&label=DOWNLOADS&style=for-the-badge)
+![Latest Release Download Count](https://img.shields.io/github/downloads/Gremlim/foundry-archievements/latest/module.zip?color=2b82fc&label=DOWNLOADS&style=for-the-badge)
 
 [![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2Ffarchievements&colorB=006400&style=for-the-badge)](https://forge-vtt.com/bazaar#package=farchievements)
 
-![Foundry Core Compatible Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2FHandyfon%2FFarchievements%2Fmaster%2Fmodule.json&label=Foundry%20Version&query=$.compatibility.verified&colorB=orange&style=for-the-badge)
+![Foundry Core Compatible Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2FGremlim%2Ffoundry-archievements%2Fmain%2Fmodule.json&label=Foundry%20Version&query=$.compatibility.verified&colorB=orange&style=for-the-badge)
 
-![Latest Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2FHandyfon%2FFarchievements%2Fmaster%2Fmodule.json&label=Latest%20Release&prefix=v&query=$.version&colorB=red&style=for-the-badge)
+![Latest Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2FGremlim%2Ffoundry-archievements%2Fmain%2Fmodule.json&label=Latest%20Release&prefix=v&query=$.version&colorB=red&style=for-the-badge)
 
 [![Foundry Hub Endorsements](https://img.shields.io/endpoint?logoColor=white&url=https%3A%2F%2Fwww.foundryvtt-hub.com%2Fwp-json%2Fhubapi%2Fv1%2Fpackage%2Ffarchievements%2Fshield%2Fendorsements&style=for-the-badge)](https://www.foundryvtt-hub.com/package/farchievements/)
 
-![GitHub all releases](https://img.shields.io/github/downloads/Handyfon/farchievements/total?style=for-the-badge)
+![GitHub all releases](https://img.shields.io/github/downloads/Gremlim/foundry-archievements/total?style=for-the-badge)
 
 <b>Create and reward players with achievements:</b>
 
@@ -49,6 +49,16 @@ The first time the module loads in a world it creates a `Farchievements` macro f
 
 Deleted macros can be restored from the module settings. Scripts can also call `Farchievements.Award(name, playerIds)`, `Farchievements.Revoke(name, playerIds, { all })` and `Farchievements.Progress(name, playerIds, amount)`.
 
+## Rewards
+
+In the editor, each achievement has a **Rewards** button. A reward goes to the player's assigned character and can contain XP and coins (D&D 5e), items and features (drag them into the window).
+
+- **Delivery:** automatic with a chat notice, or confirmed by the GM from a chat card. A player without an assigned character always gets the card.
+- **Repeatable achievements:** only the first time, or every time.
+- The setting **Show rewards** (off by default) makes players see a "Reward" label on achievements that have one, without the details.
+- Rewards are handed out when the change is pushed to the players, so an achievement toggled by mistake can be undone first.
+- Taking an achievement away leaves the reward on the sheet, and it is not given again.
+
 <h1>Images and Gifs:</h1>
 <div>
 Foundry Achievements Button:<br>
@@ -69,7 +79,7 @@ GM VIEW Edit mode
 
 ## Issues
 
-Any issues, bugs, or feature requests are always welcome to be reported directly to the [Issue Tracker](https://github.com/Handyfon/Farchievements/issues), or using the [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/).
+Any issues, bugs, or feature requests are always welcome to be reported directly to the [Issue Tracker](https://github.com/Gremlim/foundry-archievements/issues), or using the [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/).
 
 ## License
 

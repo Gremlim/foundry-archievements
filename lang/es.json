@@ -71,6 +71,10 @@
         "Text": "Descripción desconocida",
         "Hint": "Descripción por defecto de un logro desconocido (déjala vacía para desactivarla)."
     },
+    "Farchievements.Settings.ShowRewards": {
+        "Text": "Mostrar recompensas",
+        "Hint": "Los jugadores ven una etiqueta en los logros que tienen recompensa, pero no cuál es."
+    },
     "Farchievements.Settings.ShowSecretAsUnknown": {
         "Text": "Mostrar los logros secretos como desconocidos",
         "Hint": "Los jugadores ven que existe un logro secreto, pero no su nombre, descripción ni icono. No tiene efecto mientras los logros desconocidos estén ocultos."
@@ -326,5 +330,39 @@
     "Farchievements.Macros.RestoreLabel": "Restaurar macros",
     "Farchievements.Macros.RestoreHint": "Vuelve a crear las macros de Farchievements que se hayan borrado.",
     "Farchievements.Macros.Restored": "Macros creadas: {count}.",
-    "Farchievements.Macros.NothingToRestore": "Ya existen todas las macros."
+    "Farchievements.Macros.NothingToRestore": "Ya existen todas las macros.",
+    "Farchievements.Rewards.Label": "Recompensa",
+    "Farchievements.Rewards.Button": "Recompensas",
+    "Farchievements.Rewards.Add": "ninguna (añadir)",
+    "Farchievements.Rewards.Title": "Recompensas: {name}",
+    "Farchievements.Rewards.XP": "PX",
+    "Farchievements.Rewards.Currency": "Monedas",
+    "Farchievements.Rewards.Items": "Objetos y rasgos",
+    "Farchievements.Rewards.Drop": "Arrastra aquí objetos o rasgos.",
+    "Farchievements.Rewards.Quantity": "Cantidad",
+    "Farchievements.Rewards.Remove": "Quitar",
+    "Farchievements.Rewards.NotAnItem": "Aquí solo se pueden soltar objetos o rasgos.",
+    "Farchievements.Rewards.Delivery": "Entrega",
+    "Farchievements.Rewards.Auto": "Automática, con aviso en el chat",
+    "Farchievements.Rewards.Confirm": "El DJ la confirma en el chat",
+    "Farchievements.Rewards.Repeat": "Repeticiones",
+    "Farchievements.Rewards.FirstOnly": "Solo la primera vez",
+    "Farchievements.Rewards.EveryTime": "Cada vez",
+    "Farchievements.Rewards.Note": "Quien ya tenga el logro no recibe nada por lo que ya consiguió.",
+    "Farchievements.Rewards.Save": "Guardar",
+    "Farchievements.Rewards.Cancel": "Cancelar",
+    "Farchievements.Rewards.CardTitle": "Recompensa pendiente",
+    "Farchievements.Rewards.Deliver": "Entregar",
+    "Farchievements.Rewards.Delivered": "Entregada",
+    "Farchievements.Rewards.NoCharacter": "{player} no tiene un personaje asignado.",
+    "Farchievements.Rewards.StillDeliver": "{player} ya no tiene «{achievement}». ¿Entregar la recompensa igualmente?",
+    "Farchievements.Rewards.Received": "{actor} recibe por «{achievement}»:",
+    "Farchievements.Rewards.Problems": "No entregado:",
+    "Farchievements.Rewards.NotFound": "{item}: no se encuentra",
+    "Farchievements.Rewards.AlreadyHas": "{item}: ya está en la ficha",
+    "Farchievements.Rewards.NotAdded": "{item}: no se añadió (elecciones canceladas)",
+    "Farchievements.Rewards.ItemFailed": "{item}: error al añadirlo",
+    "Farchievements.Rewards.NoXP": "PX: esta ficha no tiene experiencia",
+    "Farchievements.Rewards.NoCurrency": "Monedas: esta ficha no tiene monedas",
+    "Farchievements.Rewards.Failed": "No se pudo entregar la recompensa de {player} (mira la consola)."
 }

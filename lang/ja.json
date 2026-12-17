@@ -55,6 +55,10 @@
         "Text": "不明な説明文",
         "Hint": "不明なアチーブメントの標準的な説明文を設定します(空白にすると無効になります)。"
     },
+    "Farchievements.Settings.ShowRewards": {
+        "Text": "報酬を表示",
+        "Hint": "報酬のある実績にラベルが表示されますが、報酬の内容は表示されません。"
+    },
     "Farchievements.Settings.ShowSecretAsUnknown": {
         "Text": "シークレット実績を不明として表示",
         "Hint": "プレイヤーにはシークレット実績の存在だけが表示され、名前・説明・アイコンは表示されません。未獲得の実績を非表示にしている場合は無効です。"
@@ -326,5 +330,39 @@
     "Farchievements.Macros.RestoreLabel": "マクロを復元",
     "Farchievements.Macros.RestoreHint": "削除したFarchievementsのマクロを再作成します。",
     "Farchievements.Macros.Restored": "{count}個のマクロを作成しました。",
-    "Farchievements.Macros.NothingToRestore": "すべてのマクロが存在しています。"
+    "Farchievements.Macros.NothingToRestore": "すべてのマクロが存在しています。",
+    "Farchievements.Rewards.Label": "報酬",
+    "Farchievements.Rewards.Button": "報酬",
+    "Farchievements.Rewards.Add": "なし（追加）",
+    "Farchievements.Rewards.Title": "報酬: {name}",
+    "Farchievements.Rewards.XP": "経験値",
+    "Farchievements.Rewards.Currency": "通貨",
+    "Farchievements.Rewards.Items": "アイテムと特徴",
+    "Farchievements.Rewards.Drop": "アイテムや特徴をここにドラッグしてください。",
+    "Farchievements.Rewards.Quantity": "数量",
+    "Farchievements.Rewards.Remove": "削除",
+    "Farchievements.Rewards.NotAnItem": "ここにはアイテムか特徴だけをドロップできます。",
+    "Farchievements.Rewards.Delivery": "受け渡し",
+    "Farchievements.Rewards.Auto": "自動（チャットで通知）",
+    "Farchievements.Rewards.Confirm": "GMがチャットで確認",
+    "Farchievements.Rewards.Repeat": "繰り返し",
+    "Farchievements.Rewards.FirstOnly": "初回のみ",
+    "Farchievements.Rewards.EveryTime": "毎回",
+    "Farchievements.Rewards.Note": "すでに実績を持つプレイヤーには遡って付与されません。",
+    "Farchievements.Rewards.Save": "保存",
+    "Farchievements.Rewards.Cancel": "キャンセル",
+    "Farchievements.Rewards.CardTitle": "未配布の報酬",
+    "Farchievements.Rewards.Deliver": "配布する",
+    "Farchievements.Rewards.Delivered": "配布済み",
+    "Farchievements.Rewards.NoCharacter": "{player}にはキャラクターが割り当てられていません。",
+    "Farchievements.Rewards.StillDeliver": "{player}はもう「{achievement}」を持っていません。それでも報酬を配布しますか？",
+    "Farchievements.Rewards.Received": "{actor}は「{achievement}」の報酬を受け取ります：",
+    "Farchievements.Rewards.Problems": "配布できなかったもの：",
+    "Farchievements.Rewards.NotFound": "{item}：見つかりません",
+    "Farchievements.Rewards.AlreadyHas": "{item}：すでにシートにあります",
+    "Farchievements.Rewards.NotAdded": "{item}：追加されませんでした（選択がキャンセルされました）",
+    "Farchievements.Rewards.ItemFailed": "{item}：追加中にエラーが発生しました",
+    "Farchievements.Rewards.NoXP": "経験値：このシートには経験値欄がありません",
+    "Farchievements.Rewards.NoCurrency": "通貨：このシートには通貨欄がありません",
+    "Farchievements.Rewards.Failed": "{player}への報酬を配布できませんでした（コンソールを確認してください）。"
 }
