@@ -13,32 +13,37 @@
     "AchievementsScreen.js"
   ],
   "styles": [
-    "AchievementsScreen.css"
+    {
+      "src": "AchievementsScreen.css"
+    }
   ],
-  "packs": [],
   "socket": true,
   "languages": [
     {
       "lang": "de",
       "name": "German",
-      "path": "lang/de.json"
+      "path": "lang/de.json",
+      "flags": {}
     },
     {
       "lang": "en",
       "name": "English",
-      "path": "lang/en.json"
+      "path": "lang/en.json",
+      "flags": {}
     },
     {
       "lang": "ja",
       "name": "Japanese",
-      "path": "lang/ja.json"
+      "path": "lang/ja.json",
+      "flags": {}
     }
   ],
   "url": "https://github.com/Handyfon/Farchievements",
   "manifest": "https://github.com/Handyfon/Farchievements/releases/download/v14.2.1/module.json",
-  "download": "https://github.com/Handyfon/Farchievements/releases/download/v14.2.1/module.zip",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
-  }
+  },
+  "download": "https://github.com/Handyfon/Farchievements/releases/download/v14.2.1/module.zip",
+  "flags": {}
 }
