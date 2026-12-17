@@ -64,6 +64,10 @@
         "Text": "Unbekannte Beschreibung",
         "Hint": "Standardbeschreibung für unbekannte Errungenschaften (leer lassen um zu deaktivieren)."
     },
+	"Farchievements.Settings.ShowSecretAsUnknown": {
+		"Text": "Geheime Erfolge als unbekannt anzeigen",
+		"Hint": "Spieler sehen, dass ein geheimer Erfolg existiert, aber weder Name noch Beschreibung oder Symbol. Ohne Wirkung, solange unbekannte Erfolge ausgeblendet sind."
+	},
     "Farchievements.Settings.AlwaysShowDes" : {
         "Text": "Zeige Beschreibung immer an",
         "Hint": "Zeige die Beschreibung der Errungenschaft immer an."
@@ -162,6 +166,10 @@
         "CopiedToClipboard": "Errungenschaften in die Zwischenablage kopiert."
     },
     
+	"Farchievements.Html.Repeatable": "Wiederholbar",
+	"Farchievements.Html.MaxTimes": "Maximale Anzahl",
+	"Farchievements.Html.Unlimited": "Unbegrenzt",
+	"Farchievements.Html.TimesEarned": "Anzahl erhalten",
 	"Farchievements.Html.Secret": "Geheim",
     "Farchievements.Title": "Farchievements",
     "Farchievements.Achievement": "Errungenschaft",

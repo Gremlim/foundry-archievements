@@ -72,6 +72,10 @@
         "Text": "Unknown Description",
         "Hint": "Standard description of unknown Achievement (leave empty to disable)"
     },
+	"Farchievements.Settings.ShowSecretAsUnknown": {
+		"Text": "Show secret achievements as unknown",
+		"Hint": "Players see that a secret achievement exists, but not its name, description or icon. Has no effect while unknown achievements are hidden."
+	},
     "Farchievements.Settings.AlwaysShowDes" : {
         "Text": "Always show description",
         "Hint": "Always displays the description of the achievement."
@@ -167,6 +171,10 @@
         "CopiedToClipboard": "Achievements copied to clipboard."
     },
 	
+	"Farchievements.Html.Repeatable": "Repeatable",
+	"Farchievements.Html.MaxTimes": "Maximum times",
+	"Farchievements.Html.Unlimited": "Unlimited",
+	"Farchievements.Html.TimesEarned": "Times earned",
     "Farchievements.Html.Secret": "Secret",
     "Farchievements.Title": "Farchievements",
     "Farchievements.Achievement": "Achievement",

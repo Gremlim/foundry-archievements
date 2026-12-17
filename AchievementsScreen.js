@@ -190,6 +190,14 @@ Hooks.once('init', function() {
         default: false,
         type: Boolean,
     });
+	game.settings.register('farchievements', 'ShowSecretAsUnknown', {
+        name: game.i18n.localize('Farchievements.Settings.ShowSecretAsUnknown.Text'),
+        hint: game.i18n.localize('Farchievements.Settings.ShowSecretAsUnknown.Hint'),
+        scope: 'world',
+        config: true,
+        default: false,
+        type: Boolean,
+    });
 	game.settings.register('farchievements', 'DescriptionOnHover', {
         name: game.i18n.localize('Farchievements.Settings.DescriptionOnHover.Text'),
         hint: game.i18n.localize('Farchievements.Settings.DescriptionOnHover.Hint'),
@@ -343,6 +351,12 @@ Hooks.once('init', function() {
         default: "",
         type: String,
     });
+	game.settings.register('farchievements', 'seenCounts', {
+        scope: 'client',
+        config: false,
+        default: "{}",
+        type: String,
+    });
 	game.settings.register('farchievements', 'clientdata', {
         name: game.i18n.localize('Farchievements.Settings.ClientData.Text'),
         hint: game.i18n.localize('Farchievements.Settings.ClientData.Hint'),
@@ -393,6 +407,7 @@ Hooks.once('init', function() {
 		"UnknownDes",
 		"AlwaysShowDes",
 		"DescriptionOnHover",
+		"ShowSecretAsUnknown",
 		"greyscale",
 		"mystery",
 		"standarticon",
@@ -417,6 +432,7 @@ Hooks.once('init', function() {
 		"achievementdata",
 		"clientdataSYNC",
 		"clientdata",
+		"seenCounts",
 		"loadSettingsForPlayer",
 		"lastSearchTerm",
 		"lastSortType",
@@ -830,7 +846,9 @@ class AchievementSync{
 				: { dur: 13, preDelay: 0, sound: 'stinger' };
 			let dur = _animMeta.dur;
 	
-			achievementBanner.querySelector(".AchievementText").innerHTML = `<label class="AchievementTextLabel">${game.settings.get("farchievements", "achpretext")}</label>` + name;
+			const times = Achievement.countFor(AchievementToGain, game.userId);
+			const suffix = times > 1 ? ` ×${times}` : "";
+			achievementBanner.querySelector(".AchievementText").innerHTML = `<label class="AchievementTextLabel">${game.settings.get("farchievements", "achpretext")}</label>` + name + suffix;
 			achievementBanner.querySelector("#AchievementIMG").src = icon;
 	
 			if (AchievementToGain.glowing)
@@ -898,13 +916,25 @@ class AchievementSync{
 			let AchievementList = JSON.parse(game.settings.get('farchievements', 'achievementdataNEW'));
 			let existingAchievements = game.settings.get('farchievements', 'clientdata');
 			let AchievementsToPlay = "";
+			// How many times each repeatable achievement had been announced to this player.
+			const seenKey = `${game.world.id}.${game.userId}`;
+			let allSeen = {};
+			try { allSeen = JSON.parse(game.settings.get('farchievements', 'seenCounts')) || {}; } catch (error) {}
+			const seen = allSeen[seenKey] ?? {};
 			
 			AchievementList.forEach(function (achievement, index) {
-				if (achievement.players && achievement.players.includes(game.userId)) {
-					if (existingAchievements.includes(achievement.name)) return;
-					AchievementsToPlay += achievement.name + "||||%%%||||";
+				const count = Achievement.countFor(achievement, game.userId);
+				if (!count) {
+					delete seen[achievement.name];
+					return;
 				}
+				const isNew = !existingAchievements.includes(achievement.name);
+				const isRepeat = !!achievement.repeatable && count > (seen[achievement.name] ?? 1);
+				seen[achievement.name] = count;
+				if (isNew || isRepeat) AchievementsToPlay += achievement.name + "||||%%%||||";
 			});
+			allSeen[seenKey] = seen;
+			game.settings.set('farchievements', 'seenCounts', JSON.stringify(allSeen));
 			if(AchievementsToPlay != ""){
 				let amount = AchievementsToPlay.split("||||%%%||||").length -1;
 				if(skip == true){
@@ -965,6 +995,8 @@ Hooks.on('renderSidebar', function() {
 
 Hooks.on('createChatMessage', async (chatMessage) => {
     if (!game.user.isGM) return;
+    // With several GMs connected only one may count the roll.
+    if (game.users.activeGM && game.users.activeGM.id !== game.user.id) return;
 
     if (chatMessage.rolls && chatMessage.rolls.length > 0) {
 
@@ -994,30 +1026,14 @@ Hooks.on('createChatMessage', async (chatMessage) => {
         if (!Array.isArray(achievementList)) return;
 
         let hasAchievementUpdated = false;
+        let hasChainReset = false;
 
         achievementList.forEach((achievementData, achievementIndex) => {
             if (achievementData.progressType !== 'dice' && achievementData.progressType !== 'diceChain') return;
 
 
-            const achievement = new Achievement(
-                achievementData.name,
-                achievementData.description,
-                achievementData.image,
-                achievementData.points ?? 1,
-                achievementData.glowing ?? false,
-                achievementData.color ?? "#f7ff9e",
-                Array.isArray(achievementData.players) ? achievementData.players : [],
-                Array.isArray(achievementData.seenBy) ? achievementData.seenBy : [],
-                achievementData.playerDates ?? {},
-                achievementData.progressRequired ?? 0,
-                achievementData.progressType ?? "standard",
-                achievementData.playerProgress ?? {},
-                achievementData.chainLength ?? 2,
-                achievementData.diceType ?? "d20",
-                achievementData.secret ?? false,
-                achievementData.bannerAnimation,
-                achievementData.cardStyle
-            );
+            // Copy every stored field, so none is lost when saving.
+            const achievement = Object.assign(new Achievement(), achievementData);
 
             // Normalize malformed legacy data in memory.
             achievement.players ??= [];
@@ -1027,9 +1043,8 @@ Hooks.on('createChatMessage', async (chatMessage) => {
 
             if (!rollData.formula.includes(String(achievement.diceType))) return;
 
-            if (achievement.players.includes(userId)) {
-                return;
-            }
+            // Owned and not repeatable (or already at its maximum): nothing to do.
+            if (!achievement.canEarn(userId)) return;
 
 
             const condition = achievement.progressRequired;
@@ -1044,35 +1059,41 @@ Hooks.on('createChatMessage', async (chatMessage) => {
             if (achievement.progressType === 'dice') {
 
                 if (matchesCondition) {
-                    achievement.addPlayer(userId);
+                    achievement.earn(userId);
                     achievementList[achievementIndex] = achievement;
                     hasAchievementUpdated = true;
                 }
             } else if (achievement.progressType === 'diceChain') {
 
+                const previousProgress = achievement.getProgress(userId);
+                const previousCount = achievement.getCount(userId);
                 achievement.addProgress(userId, matchesCondition, true);
 
                 // addProgress awards the achievement when the required chain is complete.
-                if (achievement.players.includes(userId)) {
+                if (achievement.getCount(userId) > previousCount) {
                     achievementList[achievementIndex] = achievement;
                     hasAchievementUpdated = true;
                 } else if (matchesCondition) {
                     // Persist chain progress even before completion.
                     achievementList[achievementIndex] = achievement;
                     hasAchievementUpdated = true;
+                } else if (previousProgress > 0) {
+                    // A failed roll breaks the chain: persist the reset.
+                    achievementList[achievementIndex] = achievement;
+                    hasChainReset = true;
                 }
             }
         });
 
-        if (hasAchievementUpdated) {
+        if (hasAchievementUpdated || hasChainReset) {
             await game.settings.set(
                 'farchievements',
                 'achievementdataNEW',
                 JSON.stringify(achievementList)
             );
-
-            SendSyncMessage();
         }
+
+        if (hasAchievementUpdated) SendSyncMessage();
     }
 });
 
@@ -1145,7 +1166,7 @@ if(message.content.includes("Farchievements-SyncRequest")){
 		user : game.user.id,
 		content: 'Achievements Synced',
 		blind: false,
-		whisper : game.users.entities.filter(u => u.isGM).map(u => u.id)
+		whisper : game.users.filter(u => u.isGM).map(u => u.id)
 	});
 	ui.notifications.notify('Achievements Synced');
 	AchievementSync.SyncAchievements();
@@ -1290,8 +1311,8 @@ window.Farchievements.DisplayAchievementPopup = function (achievementName, playe
         return;
     }
 
-    // Ensure the player is actually in the achievement's players list
-    if (!achievement.players && !game.user.isGM && !achievement.players.includes(player.id) ) {
+    // Players may only open achievements they own; the GM may open any.
+    if (!game.user.isGM && !achievement.players?.includes(game.user.id)) {
         ui.notifications.warn(`Farchievements | Player '${player.name}' does not have this achievement.`);
         return;
     }
@@ -1339,6 +1360,8 @@ window.Farchievements.DisplayAchievementPopup = function (achievementName, playe
                 color: white;
                 position: relative;
             ">${achievement.description}</p>
+            ${achievement.repeatable && Achievement.countFor(achievement, player.id) > 1 ? `
+            <p class="farchievements-popup-times" style="margin-top: 10px; color: white; position: relative;"><b>${game.i18n.localize('Farchievements.Html.TimesEarned')}:</b> ${Achievement.countFor(achievement, player.id)}</p>` : ""}
             ${formattedDate ? `
             <p class="farchievements-popup-date" style="
                 margin-top: 10px; 
@@ -1523,7 +1546,9 @@ async function displayMyNewAchievementInChat(newAchievements){
 		if(newAchievements != ""){
 			if (newAchievements === "" || newAchievements === " ") return; // Skip empty or space strings
 			let achievementData = AchievementList.find(x=>x.name == newAchievements);
-			let displayContent = '<p class="achGainedChatText">Achievement Gained:</p>'+ '<div class="AchievementChatDisplay"><img class="chatAchImg" src="'+achievementData.image+'"></img><b class="achNameChatP">'+newAchievements+'<b/> </div>';
+			const times = Achievement.countFor(achievementData, game.userId);
+			const suffix = times > 1 ? ` ×${times}` : "";
+			let displayContent = '<p class="achGainedChatText">Achievement Gained:</p>'+ '<div class="AchievementChatDisplay"><img class="chatAchImg" src="'+achievementData.image+'"></img><b class="achNameChatP">'+newAchievements+suffix+'<b/> </div>';
 
 			ChatMessage.create({
 				content: displayContent,
@@ -1545,9 +1570,9 @@ async function displayMyNewAchievementInChat(newAchievements){
     });
 }
 
-Hooks.on("renderChatMessage", (chatMessage, html, data) => {
-    if (html.find(".achGainedChatText").length) {
-        html.addClass("achievementChatDisplayMessage");
+Hooks.on("renderChatMessageHTML", (chatMessage, html) => {
+    if (html.querySelector(".achGainedChatText")) {
+        html.classList.add("achievementChatDisplayMessage");
     }
 });
 
@@ -1677,6 +1702,48 @@ class Achievement {
 		this.cardStyle = cardStyle;
     }
 
+    // How many times a player has earned a stored achievement (0 = not owned).
+    static countFor(data, playerId) {
+        if (!data?.players?.includes(playerId)) return 0;
+        if (!data.repeatable) return 1;
+        return Math.max(1, parseInt(data.playerCounts?.[playerId], 10) || 1);
+    }
+
+    getCount(playerId) {
+        return Achievement.countFor(this, playerId);
+    }
+
+    // Empty or invalid maximum means unlimited.
+    getMaxTimes() {
+        const max = parseInt(this.maxTimes, 10);
+        return max > 0 ? max : Infinity;
+    }
+
+    canEarn(playerId) {
+        const count = this.getCount(playerId);
+        return count === 0 || (!!this.repeatable && count < this.getMaxTimes());
+    }
+
+    // Award the achievement once more (the first time, or a repetition).
+    earn(playerId) {
+        if (!this.canEarn(playerId)) return false;
+        const count = this.getCount(playerId);
+        if (count === 0) {
+            this.addPlayer(playerId);
+        } else {
+            this.playerCounts ??= {};
+            this.playerCounts[playerId] = count + 1;
+        }
+        return true;
+    }
+
+    // Take one repetition back; the last one removes the achievement.
+    unearn(playerId) {
+        const count = this.getCount(playerId);
+        if (count > 1) this.playerCounts[playerId] = count - 1;
+        else if (count === 1) this.removePlayer(playerId);
+    }
+
     // Method to add progress for a player
     addProgress(playerId, progress, isChain = false) {
         if (!this.playerProgress[playerId]) {
@@ -1688,13 +1755,22 @@ class Achievement {
             if (progress) {
                 this.playerProgress[playerId] += 1; // Increment chain on success
                 
-                if (this.playerProgress[playerId] >= this.progressRequired) {
-                    this.addPlayer(playerId); // Award achievement if chain is complete
-                    this.playerProgress[playerId] = 0; // Reset chain after achievement
+                // progressRequired is the roll condition; chainLength is how many in a row.
+                if (this.playerProgress[playerId] >= this.getChainLength()) {
+                    this.earn(playerId); // Award achievement if chain is complete
+                    // A repeatable achievement starts a new chain.
+                    if (this.repeatable) this.playerProgress[playerId] = 0;
                 }
             } else {
                 this.playerProgress[playerId] = 0; // Reset chain on failure
             }
+        } else if (this.repeatable) {
+            // Repeatable counter: each full counter is one more repetition and
+            // lowering it never takes away what was already earned.
+            const required = Math.max(1, parseInt(this.progressRequired, 10) || 1);
+            let value = Math.max(0, (Number(this.playerProgress[playerId]) || 0) + progress);
+            while (value >= required && this.earn(playerId)) value -= required;
+            this.playerProgress[playerId] = Math.min(value, required);
         } else {
             // Standard progress
             this.playerProgress[playerId] = Math.max(0, Math.min(this.playerProgress[playerId] + progress, this.progressRequired));
@@ -1708,6 +1784,10 @@ class Achievement {
             }
 
         }
+    }
+
+    getChainLength() {
+        return Math.max(1, parseInt(this.chainLength, 10) || 2);
     }
 
     // Method to check progress for a player
@@ -1727,7 +1807,7 @@ class Achievement {
 			this.players.push(playerId);
 			this.playerDates[playerId] = dateAchieved; // Store the date the player obtained the achievement
 			if (this.progressType === "diceChain") {
-				this.playerProgress[playerId] = this.progressRequired;
+				this.playerProgress[playerId] = this.getChainLength();
 			}
 		}
 	}
@@ -1737,6 +1817,7 @@ class Achievement {
         if (playerIndex > -1) {
             this.players.splice(playerIndex, 1); // Remove the player from the players array
             delete this.playerDates[playerId]; // Remove the associated date from playerDates
+            delete this.playerCounts?.[playerId];
         }
 
         const seenByIndex = this.seenBy.indexOf(playerId);

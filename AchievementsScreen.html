@@ -116,7 +116,7 @@
 			let AchievementData = JSON.parse(game.settings.get('farchievements', 'achievementdataNEW'));
 			let achievement = AchievementData.find(ach => ach.name === achievementName);
 
-			if (achievement && achievement.known !== "unknownAch") {
+			if (achievement && (game.user.isGM || achievement.players?.includes(game.user.id))) {
 				let playerId = getActivePlayer();
 				window.Farchievements.DisplayAchievementPopup(achievementName, playerId);
 			}
@@ -133,7 +133,7 @@
 			document.getElementsByClassName("pageNav")[0].style.display = "flex";
 			let currentPage = game.settings.get('farchievements', 'currentPage');
 			let displayedPerPage = game.settings.get('farchievements', 'loadPerPage');
-			let pages = Math.round(AchievementList.length / displayedPerPage)+1;
+			let pages = Math.max(1, Math.ceil(AchievementList.length / displayedPerPage));
 			if(currentPage > 1){
 				let nextpage = +currentPage - 1;
 				document.getElementById('lastPageLabel').style.visibility = "visible"
@@ -176,6 +176,7 @@
 							document.querySelector('.achievementsscreen-window .window-header').style['background'] = "black";
 							document.querySelector('.achievementsscreen-window .window-header').style['color'] = "white";
 							game.settings.set('farchievements', 'loadSettingsForPlayer', "");
+							game.settings.set('farchievements', 'currentPage', 1);
 							loadAchievements();
 							return;
 						});
@@ -189,6 +190,7 @@
 						$('#PlayerNav' + i).click(function () {
 							if(game.user.isGM)
 							game.settings.set('farchievements', 'loadSettingsForPlayer', user.id);
+							game.settings.set('farchievements', 'currentPage', 1);
 							loadAchievements();
 							return;
 						});
@@ -562,7 +564,6 @@
 				console.log(e);
 			return;
 			}
-			loadPageNav(AchievementList);
 			let loadingFromPlayer = false;
 			let playerIDToLoadFrom = game.settings.get('farchievements', 'loadSettingsForPlayer'); //RESET PLAYER ID
 			document.getElementById('CustomAchievmentBackgroundStyling').innerHTML = '<style>.achievementsscreen-window .window-content{background: #232323;}</style>';
@@ -644,30 +645,43 @@
 			let glowing = '';
 			let displayOptions = "";
 			let color = '#f7ff9e';
+			// Remove everything this viewer cannot see BEFORE paginating, so that
+			// hidden and secret achievements do not take up slots on a page.
+			const seeEverything = document.getElementById('AchSwitchInput').checked;
+			const omniView = game.settings.get('farchievements', 'OmniView') && game.user.isGM;
+			const hideUnknown = game.settings.get('farchievements', 'HideUnknown');
+			const isGMOverview = game.user.isGM && playerIDToLoadFrom == "";
+			// Secret achievements shown as unknown never appear in search results.
+			const secretAsUnknown = game.settings.get('farchievements', 'ShowSecretAsUnknown')
+				&& !hideUnknown && !(game.settings.get('farchievements', 'lastSearchTerm') || "").trim();
+			const isMasked = achievement => {
+				const players = Array.isArray(achievement.players) ? achievement.players : [];
+				return !isGMOverview && !omniView && !!achievement.secret
+					&& !players.includes(game.user.id) && !players.includes(playerIDToLoadFrom);
+			};
+			AchievementList = AchievementList.filter(achievement => {
+				if (isGMOverview) return true;
+				const players = Array.isArray(achievement.players) ? achievement.players : [];
+				if (players.includes(game.user.id) || players.includes(playerIDToLoadFrom)) return true;
+				if (achievement.secret) return omniView || secretAsUnknown;
+				return omniView || seeEverything || !hideUnknown;
+			});
+			// Keep masked secrets at the end, so their position does not hint at their name.
+			AchievementList.sort((a, b) => isMasked(a) - isMasked(b));
+
+			// The stored page may not exist in this list (for example after switching player).
+			const totalPages = Math.max(1, Math.ceil(AchievementList.length / game.settings.get('farchievements', 'loadPerPage')));
+			const storedPage = game.settings.get('farchievements', 'currentPage');
+			const validPage = Math.min(Math.max(1, storedPage), totalPages);
+			if (validPage !== storedPage) await game.settings.set('farchievements', 'currentPage', validPage);
+			loadPageNav(AchievementList);
+
 			if (AchievementList.length <= 0) {
-				console.log("Farchievements | There is no achievement yet")
+				console.log("Farchievements | There is no achievement to show")
+				document.getElementById('sortAchievementsDropdown').value = game.settings.get('farchievements', 'lastSortType');
 				return;
 			}
-			// CHECK FOR PLAYERS' ACHIEVEMENTS AND REMOVE ALL ELSE FROM LIST
-			if (playerIDToLoadFrom != "" && document.getElementById('AchSwitchInput').checked == false && game.settings.get('farchievements', 'HideUnknown')) {
-				let cleanedAchList = [];
 
-				AchievementList.forEach(function (achievement, index) {
-					// Ensure players property exists and is an array before checking
-					if (Array.isArray(achievement.players) && achievement.players.includes(playerIDToLoadFrom)) {
-						cleanedAchList.push(achievement);
-					}
-				});
-
-				AchievementList = cleanedAchList.length > 0 ? cleanedAchList : AchievementList; // Fallback to original list if no achievements found
-				loadPageNav(AchievementList);
-			} else {
-				let col = document.getElementsByClassName("far-grid-item");
-				for (let i = 0; i < col.length; i++) {
-					col[i].style.display = "block";
-				}
-			}
-			
 			//NEW CODE STARTS HERE
 			let load_amount = game.settings.get('farchievements', 'loadPerPage');
 			let currentpage = game.settings.get('farchievements', 'currentPage');
@@ -693,6 +707,7 @@
 				let glowStyleContainer = '';
 				
 				let known = "";
+				let maskedSecret = false;
 				if(AchievementList[i].color)
 					color = AchievementList[i].color;
 
@@ -720,14 +735,25 @@
 						// User does not have access to the achievement
 						if (AchievementList[i].secret) {
 							// If it's a secret achievement, only show if owned
-							if (!AchievementList[i].players.includes(game.user.id) && 
-								(!playerIDToLoadFrom || !AchievementList[i].players.includes(playerIDToLoadFrom))) {
+							if (!AchievementList[i].players?.includes(game.user.id) && 
+								(!playerIDToLoadFrom || !AchievementList[i].players?.includes(playerIDToLoadFrom))) {
 								
 								if (game.settings.get('farchievements', 'OmniView') && game.user.isGM) {
 									// In OmniView, still display it but greyscaled
 									greyscale = "filter: grayscale(1) brightness(0.7);";
 									name = "(Secret) " + name;
 									icon = game.settings.get('farchievements', 'mystery');
+								} else if (game.settings.get('farchievements', 'ShowSecretAsUnknown')) {
+									// Reveal nothing but the fact that it exists.
+									maskedSecret = true;
+									name = game.settings.get('farchievements', 'UnknownName');
+									description = game.settings.get('farchievements', 'UnknownDes');
+									icon = game.settings.get('farchievements', 'mystery');
+									color = '#9e9e9e';
+									colorOptions = "color:"+color+";background:"+color+";";
+									glowstyle = '';
+									glowStyleContainer = '';
+									known = "unknownAch";
 								} else {
 									displayOptions = "display:none;"; // Completely hide it otherwise
 								}
@@ -772,7 +798,7 @@
 
 				let progressBarHTML = "";
 
-				if (!(game.user.isGM && playerIDToLoadFrom == "")) {
+				if (!maskedSecret && !(game.user.isGM && playerIDToLoadFrom == "")) {
 				if (AchievementList[i].progressType && AchievementList[i].progressType !== "standard" && AchievementList[i].progressType !== "dice") {
 					let progressRequired = AchievementList[i].progressRequired != null ? AchievementList[i].progressRequired : 10;
 
@@ -817,20 +843,35 @@
 
 				if (isGMViewActive() && game.settings.get('farchievements', 'SimulateBanner')) {
 					onClickFunction = 'oncontextmenu="event.preventDefault(); simulateBannerFor(`' + originname + '`); return false;"';
-				} else if (playerIDToLoadFrom != "" && AchievementList[i].progressType!="count") {
+				} else if (game.user.isGM && playerIDToLoadFrom != "" && AchievementList[i].progressType!="count") {
 					onClickFunction = 'oncontextmenu="setAchievement(`' + originname + '`,' + '\'' + playerIDToLoadFrom + '\')"';
 				}
-				let cardStyleClass = (known !== "unknownAch" || game.user.isGM) ? getAchievementCardStyleClass(AchievementList[i]) : "";
+				let cardStyleClass = !maskedSecret && (known !== "unknownAch" || game.user.isGM) ? getAchievementCardStyleClass(AchievementList[i]) : "";
 				// Locked achievements must remain non-interactive for players, even when
 				// AlwaysShowName makes their name visible.
 				if (!game.user.isGM && known === "unknownAch") cardStyleClass += " lockedAch";
 				if (!game.settings.get('farchievements', 'DescriptionOnHover')) cardStyleClass += " descriptionAlways";
+				let timesBadgeHTML = "";
+				if (AchievementList[i].repeatable && !maskedSecret && !(game.user.isGM && playerIDToLoadFrom == "")) {
+					const viewedPlayer = playerIDToLoadFrom || game.user.id;
+					const times = Achievement.countFor(AchievementList[i], viewedPlayer);
+					if (times > 0) timesBadgeHTML = `<span class="achTimesBadge">×${times}</span>`;
+					if (game.user.isGM) {
+						const safeName = toInlineTemplateString(originname);
+						progressBarHTML += `<div class="gmAchRepeatControl">
+							<button class="achProgressControlButton" type="button" title="-1" onclick="event.stopPropagation(); changeRepetition(\`${safeName}\`, '${viewedPlayer}', -1)">−</button>
+							<span>×${times}</span>
+							<button class="achProgressControlButton" type="button" title="+1" onclick="event.stopPropagation(); changeRepetition(\`${safeName}\`, '${viewedPlayer}', 1)">+</button>
+						</div>`;
+					}
+				}
 				document.getElementById('AchievementList').innerHTML += `
 				<div ${onClickFunction} id="Achievement-${i}" class="far-grid-item ${listView} ${known} ${cardStyleClass}" style="${greyscale} ${displayOptions} ${colorOptions} background:${color}; ${glowstyle}">
 					${AchName}
 					<img class="AchIcon" src="${icon}"></img>
 					<p class="AchDescription" style="color:${color}; background:${getColorChange(color)};">${description}</p>
 					${progressBarHTML} <!-- Insert the progress bar here -->
+					${timesBadgeHTML}
 					${glowStyleContainer}
 				</div>`;			}
 			document.getElementById("AchievementList").style.gridTemplateRows = "repeat(" + Math.round(loadAm / 6) + ", 1fr)";
@@ -991,14 +1032,14 @@
 				if (updatedAchievementIndex < 0) return false;
 
 				const achievement = Object.assign(new Achievement(), AchievementData[updatedAchievementIndex]);
-				const hadAchievement = Array.isArray(achievement.players) && achievement.players.includes(playerId);
+				const previousCount = achievement.getCount(playerId);
 				achievement.addProgress(playerId, Number(changeAmount) || 0);
 				AchievementData[updatedAchievementIndex] = achievement;
 
 				await game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(AchievementData));
 
 				// Sync only when the counter actually awards the achievement.
-				if (!hadAchievement && achievement.players?.includes(playerId)) await SendSyncMessage();
+				if (achievement.getCount(playerId) > previousCount) await SendSyncMessage();
 
 				// Refresh only the Farchievements content; never reload the Foundry page.
 				await loadAchievements();
@@ -1006,6 +1047,27 @@
 			} catch (error) {
 				console.error('Farchievements | Failed to update counter progress:', error);
 				return false;
+			}
+		}
+		async function changeRepetition(achievementName, playerId, step) {
+			if (!game.user.isGM) return;
+			const AchievementData = JSON.parse(game.settings.get('farchievements', 'achievementdataNEW'));
+			const index = AchievementData.findIndex(ach => ach.name === achievementName);
+			if (index < 0) return;
+			const achievement = Object.assign(new Achievement(), AchievementData[index]);
+			if (step > 0) {
+				if (!achievement.earn(playerId)) return;
+			} else {
+				achievement.unearn(playerId);
+			}
+			AchievementData[index] = achievement;
+			await game.settings.set('farchievements', 'achievementdataNEW', JSON.stringify(AchievementData));
+			// Same as the player toggle: the GM pushes the change with the sync button.
+			if (document.getElementById('AchPlayerNav').className == "AchPlayerNav") {
+				$('#achsyncnormalmode').html('<i id="SyncAch2" onclick="SendSyncMessage()" class="fas fa-sync achievementsettings" title="Click to push changes right now"></i>');
+				await loadAchievements();
+			} else {
+				await loadAchievementsEditMode();
 			}
 		}
 		function hidePageNav(){
@@ -1065,13 +1127,15 @@
 						if (achievement.color == undefined) achievement.color = "#f7ff9e";
 						let secondaryColor = getColorChange(achievement.color);
 
+						const times = Achievement.countFor(achievement, user.id);
+						const timesLabel = times > 1 ? ` ×${times}` : "";
 						AchievementsCollection += `<label class="achScoreTextLabel" style="background:${secondaryColor};color:${achievement.color};">
-														<img class="tinyAchImg" src="${achievement.image}"></img>${achievement.name}</label>`;
+														<img class="tinyAchImg" src="${achievement.image}"></img>${achievement.name}${timesLabel}</label>`;
 
 						if (achievement.points != null) {
-							score += +achievement.points; // Add achievement value
+							score += +achievement.points * times; // Add achievement value
 						} else {
-							score++; // Or add 1 point if no specific value
+							score += times; // Or add 1 point if no specific value
 						}
 					}
 				});
@@ -1165,6 +1229,9 @@
 			let langDiceType = game.i18n.localize('Farchievements.Html.DiceType');
 			let langChainLength = game.i18n.localize('Farchievements.Html.ChainLength');
 			let langSecret = game.i18n.localize('Farchievements.Html.Secret');
+			let langRepeatable = game.i18n.localize('Farchievements.Html.Repeatable');
+			let langMaxTimes = game.i18n.localize('Farchievements.Html.MaxTimes');
+			let langUnlimited = game.i18n.localize('Farchievements.Html.Unlimited');
 			let langBannerStyle = game.i18n.localize('Farchievements.Html.BannerStyle');
 			if (langBannerStyle === 'Farchievements.Html.BannerStyle') langBannerStyle = 'Banner';
 			let langBannerDefault = game.i18n.localize('Farchievements.Html.BannerDefault');
@@ -1222,6 +1289,18 @@
                   <input type="checkbox" id="achievementSecret${name}" ${secretChecked} onchange="updateAchievement(11, '${name}')">`;
 
 
+				const isRepeatable = !!AchievementList[i].repeatable;
+				let repeatHTML = `<div class="achEditRepeat achEditProgress">
+										<div class="achEditProgressField fullWidth">
+											<label>${langRepeatable}:</label>
+											<input type="checkbox" id="achievementRepeatable${name}" ${isRepeatable ? 'checked' : ''} onchange="updateAchievement(14, '${name}')">
+										</div>
+										${isRepeatable ? `<div class="achEditProgressField fullWidth">
+											<label>${langMaxTimes}:</label>
+											<input class="AchInputProgress" type="number" min="1" step="1" placeholder="${langUnlimited}" id="achievementMaxTimes${name}" value="${AchievementList[i].maxTimes ?? ''}" onchange="updateAchievement(15, '${name}')">
+										</div>` : ""}
+									</div>`;
+
 				for (let j = 0; j < playerList.length; j++) { // J = PLAYER_ID GENERATE CLICKABLE PLAYER LABELS
 					let dataPlayerID = j;
 
@@ -1234,6 +1313,18 @@
 					} else {
 						labels += '<label class="AchEnableLabel" id="AchEnableXX' + i + '/' + dataPlayerID + '" onclick="setAchievement(`' + name + '`,`' + playerList[j].id + '`)">' + playerList[j].name + '</label>';
 					}
+				}
+
+				if (isRepeatable) {
+					const safeName = toInlineTemplateString(name);
+					labels = playerList.map((player, j) => {
+						const times = Achievement.countFor(AchievementList[i], player.id);
+						return `<span class="achRepeatRow">
+							<label class="AchEnableLabel ${times ? 'playerHas' : ''}" id="AchEnableXX${i}/${j}" onclick="setAchievement(\`${safeName}\`,\`${player.id}\`)">${player.name}${times ? ` ×${times}` : ''}</label>
+							<button class="achProgressControlButton" type="button" title="-1" onclick="changeRepetition(\`${safeName}\`, '${player.id}', -1)">−</button>
+							<button class="achProgressControlButton" type="button" title="+1" onclick="changeRepetition(\`${safeName}\`, '${player.id}', 1)">+</button>
+						</span>`;
+					}).join("");
 				}
 
 				const data = game.settings.get('farchievements', 'achievementdata').split(';;;');
@@ -1356,6 +1447,7 @@
 						<div class="achSecretToggle">
 							${secretHTML}
 						</div>
+						${repeatHTML}
 						${cardStyleHTML}
 						${bannerHTML}
 						${progressHTML}
@@ -1543,25 +1635,8 @@
 			let achievementIndex = AchievementData.findIndex(x => x.name === achievementname);
 			if (achievementIndex === -1) return; // If achievement not found, exit
 
-			let achievement = new Achievement(
-				AchievementData[achievementIndex].name,
-				AchievementData[achievementIndex].description,
-				AchievementData[achievementIndex].image,
-				AchievementData[achievementIndex].points,
-				AchievementData[achievementIndex].glowing,
-				AchievementData[achievementIndex].color,
-				AchievementData[achievementIndex].players,
-				AchievementData[achievementIndex].seenBy,
-				AchievementData[achievementIndex].playerDates,
-				AchievementData[achievementIndex].progressRequired,
-				AchievementData[achievementIndex].progressType,
-				AchievementData[achievementIndex].playerProgress,
-				AchievementData[achievementIndex].chainLength,
-				AchievementData[achievementIndex].diceType,
-				AchievementData[achievementIndex].secret,
-				AchievementData[achievementIndex].bannerAnimation,
-				AchievementData[achievementIndex].cardStyle
-			);
+			// Copy every stored field, so none is lost when saving.
+			let achievement = Object.assign(new Achievement(), AchievementData[achievementIndex]);
 
 			// Add or remove the player from this specific achievement
 			if (achievement && Array.isArray(achievement.players)) {
@@ -1629,7 +1704,8 @@
 
 			if (icon.includes("http")) icon = "";
 			let imagePath;
-			new FilePicker({
+			const Picker = foundry.applications?.apps?.FilePicker?.implementation ?? FilePicker;
+			new Picker({
 				type: "image",
 				displayMode: "tiles",
 				current: icon,
@@ -2027,6 +2103,15 @@
 			}
 			if (updateType === 11) { // SECRET TOGGLE
 				AchievementData.filter(x => x.name == achievementname)[0].secret = document.getElementById('achievementSecret' + achievementname).checked;
+			}
+			if (updateType === 14) { // REPEATABLE
+				AchievementData.filter(x => x.name == achievementname)[0].repeatable = document.getElementById('achievementRepeatable' + achievementname).checked;
+				reload = true;
+			}
+			if (updateType === 15) { // MAXIMUM TIMES
+				const value = parseInt(document.getElementById('achievementMaxTimes' + achievementname).value, 10);
+				AchievementData.filter(x => x.name == achievementname)[0].maxTimes = value > 0 ? value : undefined;
+				reload = true;
 			}
 			if (updateType === 12) { // BANNER ANIMATION OVERRIDE
 				const value = document.getElementById('achievementBanner' + achievementname).value;

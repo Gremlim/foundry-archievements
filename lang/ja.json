@@ -59,6 +59,10 @@
         "Text": "不明な説明文",
         "Hint": "不明なアチーブメントの標準的な説明文を設定します(空白にすると無効になります)。"
     },
+	"Farchievements.Settings.ShowSecretAsUnknown": {
+		"Text": "シークレット実績を不明として表示",
+		"Hint": "プレイヤーにはシークレット実績の存在だけが表示され、名前・説明・アイコンは表示されません。未獲得の実績を非表示にしている場合は無効です。"
+	},
     "Farchievements.Settings.AlwaysShowDes" : {
         "Text": "常に説明文を表示する",
         "Hint": "アチーブメントの説明を常に表示します。"
@@ -130,6 +134,10 @@
         "CopiedToClipboard": "アチーブメントがクリップボードにコピーされました。"
     },
 
+	"Farchievements.Html.Repeatable": "繰り返し獲得可能",
+	"Farchievements.Html.MaxTimes": "最大回数",
+	"Farchievements.Html.Unlimited": "無制限",
+	"Farchievements.Html.TimesEarned": "獲得回数",
 	"Farchievements.Html.Secret": "シークレット",
 
     "Farchievements.Title": "Farchievements",

@@ -2,7 +2,7 @@
   "id": "farchievements",
   "title": "Foundry Achievements",
   "description": "Achievements for FoundryVTT",
-  "version": "15.0.0",
+  "version": "15.1.0",
   "authors": [
     {
       "name": "Handyfon",
@@ -38,12 +38,12 @@
       "flags": {}
     }
   ],
-  "url": "https://github.com/Handyfon/Farchievements",
-  "manifest": "https://github.com/Handyfon/Farchievements/releases/download/v14.2.1/module.json",
+  "url": "https://github.com/Gremlim/foundry-archievements",
+  "manifest": "https://github.com/Gremlim/foundry-archievements/releases/latest/download/module.json",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
   },
-  "download": "https://github.com/Handyfon/Farchievements/releases/download/v14.2.1/module.zip",
+  "download": "https://github.com/Gremlim/foundry-archievements/releases/download/v15.1.0/module.zip",
   "flags": {}
 }
